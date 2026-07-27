@@ -102,6 +102,26 @@ class TrendPullbackReclaimParameters:
 
 
 @dataclass(frozen=True)
+class TrendPullbackFibParameters:
+    timeframe: str = "4h"
+    ema_period: int = 120
+    ema_slope_bars: int = 5
+    pivot_left: int = 3
+    pivot_right: int = 3
+    fib_ratio: float = 0.382
+    fib_tolerance: float = 0.005
+    stop_pct: float = 0.02
+    stop_mode: str = "fixed_pct"
+    atr_period: int = 14
+    atr_multiple: float = 1.5
+    swing_buffer: float = 0.0025
+    trend_mode: str = "ema_and_slope"
+    entry_confirmation: str = "touch"
+    exit_mode: str = "pivot_break"
+    rr_multiple: float = 3.0
+
+
+@dataclass(frozen=True)
 class ShortBreakdownParameters:
     timeframe: str = "4h"
     lookback: int = 12

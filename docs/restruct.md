@@ -45,7 +45,7 @@ Current reusable module layout:
   - `trade_history.py`
 - `src/trading_strategy/strategies/`
   - strategy registry and shared strategy interface
-  - trend strategy implementation
+  - trend and research-only pullback/Fibonacci strategy implementations
 - `src/trading_strategy/positions/`
   - position lifecycle snapshots / status
   - trend stop, trailing, and failure helpers

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "trend-pullback-fib-4h",
+  "dataset": {
+    "id": "hyperliquid-4h-current-clean-room",
+    "path": "data/clean_room/hyperliquid_4h_current.json"
+  },
+  "coins": ["BTC", "ETH", "SOL", "SUI", "XRP"],
+  "strategy": {
+    "name": "trend_pullback_fib",
+    "required_capabilities": ["long_only", "protective_sl", "state_exit", "research_only"],
+    "parameters": {
+      "timeframe": "4h",
+      "ema_period": 120,
+      "ema_slope_bars": 5,
+      "pivot_left": 3,
+      "pivot_right": 3,
+      "fib_ratio": 0.382,
+      "fib_tolerance": 0.005,
+      "stop_pct": 0.02
+    }
+  },
+  "portfolio": {
+    "initial_capital": 1000.0,
+    "leverage": 1.0,
+    "risk_pct": 0.01,
+    "max_positions": 3
+  },
+  "costs": {
+    "fee_bps": 4.5,
+    "slippage_bps": 2.0
+  },
+  "evaluation": {
+    "baseline": null,
+    "windows": [1200, 2400, 4800],
+    "universes": [["BTC", "ETH", "SOL", "SUI", "XRP"]],
+    "min_trades": 5,
+    "min_eligible_comparisons": 1,
+    "require_majority": true,
+    "require_complete_data": true
+  },
+  "target_environment": "research"
+}

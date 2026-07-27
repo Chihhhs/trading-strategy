@@ -1,0 +1,1518 @@
+{
+  "strategy": "trend_pullback_fib",
+  "fixture": "data\\clean_room\\hyperliquid_4h_current.json",
+  "coins": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "SUI",
+    "XRP"
+  ],
+  "windows": [
+    1200,
+    2400,
+    4800
+  ],
+  "costs": {
+    "fee_bps": 4.5,
+    "slippage_bps": 2.0
+  },
+  "matrix_type": "one_factor_ablation",
+  "candidate_count": 26,
+  "screen_window": 2400,
+  "screening": [
+    {
+      "name": "fib_ratio=0.236",
+      "parameters": {
+        "fib_ratio": 0.236,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 26,
+        "net_pnl_pct": 0.3,
+        "gross_pnl_pct": 2.3,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 28.1,
+        "avg_hold_bars": 53.3,
+        "exit_reason_counts": {
+          "EOD": 1,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 22
+        },
+        "coin_contributions": {
+          "BTC": -53.7,
+          "ETH": 56.5,
+          "SOL": -43.9,
+          "SUI": -86.37,
+          "XRP": 130.63
+        }
+      }
+    },
+    {
+      "name": "entry_confirmation=bullish",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "bullish",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 6,
+        "net_pnl_pct": -9.7,
+        "gross_pnl_pct": -9.4,
+        "cost_pct": 0.4,
+        "max_drawdown_pct": 8.9,
+        "avg_hold_bars": 109.6,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "SL": 4
+        },
+        "coin_contributions": {
+          "BTC": -9.2,
+          "ETH": -11.67,
+          "SOL": -28.45,
+          "SUI": -22.13,
+          "XRP": -25.74
+        }
+      }
+    },
+    {
+      "name": "exit_mode=rr",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "rr",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 41,
+        "net_pnl_pct": -17.4,
+        "gross_pnl_pct": -15.0,
+        "cost_pct": 2.5,
+        "max_drawdown_pct": 23.2,
+        "avg_hold_bars": 11.8,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "SL": 29,
+          "TP": 9
+        },
+        "coin_contributions": {
+          "BTC": -34.51,
+          "ETH": 53.37,
+          "SOL": -44.22,
+          "SUI": -97.38,
+          "XRP": -51.58
+        }
+      }
+    },
+    {
+      "name": "stop_mode=swing_low",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "swing_low",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 28,
+        "net_pnl_pct": -20.6,
+        "gross_pnl_pct": -19.8,
+        "cost_pct": 0.8,
+        "max_drawdown_pct": 23.3,
+        "avg_hold_bars": 93.2,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "FIB_PIVOT_LOW_BREAK": 5,
+          "SL": 21
+        },
+        "coin_contributions": {
+          "BTC": -69.62,
+          "ETH": -20.33,
+          "SOL": -34.14,
+          "SUI": -44.29,
+          "XRP": -37.36
+        }
+      }
+    },
+    {
+      "name": "stop_mode=atr",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "atr",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 32,
+        "net_pnl_pct": -22.2,
+        "gross_pnl_pct": -20.7,
+        "cost_pct": 1.5,
+        "max_drawdown_pct": 29.8,
+        "avg_hold_bars": 64.7,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "FIB_PIVOT_LOW_BREAK": 5,
+          "SL": 25
+        },
+        "coin_contributions": {
+          "BTC": -43.52,
+          "ETH": -14.98,
+          "SOL": -48.42,
+          "SUI": -58.71,
+          "XRP": -55.91
+        }
+      }
+    },
+    {
+      "name": "fib_ratio=0.5",
+      "parameters": {
+        "fib_ratio": 0.5,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 39,
+        "net_pnl_pct": -23.2,
+        "gross_pnl_pct": -20.7,
+        "cost_pct": 2.6,
+        "max_drawdown_pct": 44.1,
+        "avg_hold_bars": 60.5,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 33
+        },
+        "coin_contributions": {
+          "BTC": -55.88,
+          "ETH": -82.56,
+          "SOL": -165.05,
+          "SUI": -133.72,
+          "XRP": 204.79
+        }
+      }
+    },
+    {
+      "name": "fib_ratio=0.618",
+      "parameters": {
+        "fib_ratio": 0.618,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 47,
+        "net_pnl_pct": -23.7,
+        "gross_pnl_pct": -20.6,
+        "cost_pct": 3.1,
+        "max_drawdown_pct": 44.6,
+        "avg_hold_bars": 44.4,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 4,
+          "SL": 40
+        },
+        "coin_contributions": {
+          "BTC": -74.89,
+          "ETH": -86.24,
+          "SOL": -132.0,
+          "SUI": -122.1,
+          "XRP": 178.17
+        }
+      }
+    },
+    {
+      "name": "fib_tolerance=0.015",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.015,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 19,
+        "net_pnl_pct": -26.2,
+        "gross_pnl_pct": -25.2,
+        "cost_pct": 1.1,
+        "max_drawdown_pct": 26.2,
+        "avg_hold_bars": 32.7,
+        "exit_reason_counts": {
+          "FIB_PIVOT_LOW_BREAK": 1,
+          "SL": 18
+        },
+        "coin_contributions": {
+          "BTC": -35.19,
+          "ETH": -71.41,
+          "SOL": -84.68,
+          "SUI": -45.62,
+          "XRP": -25.28
+        }
+      }
+    },
+    {
+      "name": "stop_pct=0.03",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.03,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 33,
+        "net_pnl_pct": -26.4,
+        "gross_pnl_pct": -25.1,
+        "cost_pct": 1.3,
+        "max_drawdown_pct": 30.5,
+        "avg_hold_bars": 61.5,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 4,
+          "SL": 26
+        },
+        "coin_contributions": {
+          "BTC": -56.12,
+          "ETH": -30.74,
+          "SOL": -62.23,
+          "SUI": -65.32,
+          "XRP": -49.14
+        }
+      }
+    },
+    {
+      "name": "entry_confirmation=close_reclaim",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "close_reclaim",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 26,
+        "net_pnl_pct": -26.7,
+        "gross_pnl_pct": -25.2,
+        "cost_pct": 1.5,
+        "max_drawdown_pct": 28.9,
+        "avg_hold_bars": 60.0,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 20
+        },
+        "coin_contributions": {
+          "BTC": -27.46,
+          "ETH": -72.49,
+          "SOL": -48.08,
+          "SUI": -48.66,
+          "XRP": -70.03
+        }
+      }
+    },
+    {
+      "name": "stop_pct=0.025",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.025,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 33,
+        "net_pnl_pct": -27.1,
+        "gross_pnl_pct": -25.5,
+        "cost_pct": 1.6,
+        "max_drawdown_pct": 31.9,
+        "avg_hold_bars": 56.1,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 4,
+          "SL": 26
+        },
+        "coin_contributions": {
+          "BTC": -55.23,
+          "ETH": -13.38,
+          "SOL": -69.28,
+          "SUI": -75.4,
+          "XRP": -57.27
+        }
+      }
+    },
+    {
+      "name": "fib_tolerance=0.01",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.01,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 27,
+        "net_pnl_pct": -31.0,
+        "gross_pnl_pct": -29.5,
+        "cost_pct": 1.5,
+        "max_drawdown_pct": 30.4,
+        "avg_hold_bars": 40.7,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "FIB_PIVOT_LOW_BREAK": 2,
+          "SL": 23
+        },
+        "coin_contributions": {
+          "BTC": -43.76,
+          "ETH": -71.69,
+          "SOL": -82.97,
+          "SUI": -60.02,
+          "XRP": -51.76
+        }
+      }
+    },
+    {
+      "name": "fib_ratio=0.3",
+      "parameters": {
+        "fib_ratio": 0.3,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 26,
+        "net_pnl_pct": -32.0,
+        "gross_pnl_pct": -30.6,
+        "cost_pct": 1.4,
+        "max_drawdown_pct": 31.7,
+        "avg_hold_bars": 67.9,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "FIB_PIVOT_LOW_BREAK": 1,
+          "SL": 23
+        },
+        "coin_contributions": {
+          "BTC": -74.38,
+          "ETH": -49.29,
+          "SOL": -50.64,
+          "SUI": -52.54,
+          "XRP": -92.74
+        }
+      }
+    },
+    {
+      "name": "baseline",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "fib_ratio=0.382",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "fib_tolerance=0.005",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "stop_pct=0.02",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "stop_mode=fixed_pct",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "trend_mode=ema_and_slope",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "entry_confirmation=touch",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "exit_mode=pivot_break",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -35.8,
+        "gross_pnl_pct": -33.9,
+        "cost_pct": 1.9,
+        "max_drawdown_pct": 36.1,
+        "avg_hold_bars": 48.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 29
+        },
+        "coin_contributions": {
+          "BTC": -53.86,
+          "ETH": -77.95,
+          "SOL": -62.56,
+          "SUI": -89.79,
+          "XRP": -73.75
+        }
+      }
+    },
+    {
+      "name": "trend_mode=slope",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 39,
+        "net_pnl_pct": -37.4,
+        "gross_pnl_pct": -35.4,
+        "cost_pct": 2.0,
+        "max_drawdown_pct": 40.1,
+        "avg_hold_bars": 50.9,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 33
+        },
+        "coin_contributions": {
+          "BTC": -50.0,
+          "ETH": -86.75,
+          "SOL": -42.54,
+          "SUI": -108.04,
+          "XRP": -86.88
+        }
+      }
+    },
+    {
+      "name": "fib_tolerance=0.0025",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.0025,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 40,
+        "net_pnl_pct": -39.2,
+        "gross_pnl_pct": -37.1,
+        "cost_pct": 2.1,
+        "max_drawdown_pct": 40.8,
+        "avg_hold_bars": 53.4,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 34
+        },
+        "coin_contributions": {
+          "BTC": -59.69,
+          "ETH": -64.92,
+          "SOL": -81.36,
+          "SUI": -114.78,
+          "XRP": -71.48
+        }
+      }
+    },
+    {
+      "name": "trend_mode=price_ema",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "price_ema",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 39,
+        "net_pnl_pct": -40.5,
+        "gross_pnl_pct": -38.4,
+        "cost_pct": 2.0,
+        "max_drawdown_pct": 40.7,
+        "avg_hold_bars": 44.8,
+        "exit_reason_counts": {
+          "EOD": 3,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 33
+        },
+        "coin_contributions": {
+          "BTC": -62.16,
+          "ETH": -87.84,
+          "SOL": -68.99,
+          "SUI": -114.09,
+          "XRP": -71.5
+        }
+      }
+    },
+    {
+      "name": "stop_pct=0.015",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.015,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -40.5,
+        "gross_pnl_pct": -38.0,
+        "cost_pct": 2.5,
+        "max_drawdown_pct": 42.1,
+        "avg_hold_bars": 48.0,
+        "exit_reason_counts": {
+          "EOD": 2,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 30
+        },
+        "coin_contributions": {
+          "BTC": -49.41,
+          "ETH": -97.1,
+          "SOL": -79.54,
+          "SUI": -92.73,
+          "XRP": -86.2
+        }
+      }
+    },
+    {
+      "name": "stop_pct=0.01",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.01,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "screen": {
+        "window": 2400,
+        "trades": 35,
+        "net_pnl_pct": -41.6,
+        "gross_pnl_pct": -38.0,
+        "cost_pct": 3.6,
+        "max_drawdown_pct": 44.9,
+        "avg_hold_bars": 56.1,
+        "exit_reason_counts": {
+          "EOD": 1,
+          "FIB_PIVOT_LOW_BREAK": 3,
+          "SL": 31
+        },
+        "coin_contributions": {
+          "BTC": -34.91,
+          "ETH": -110.53,
+          "SOL": -79.87,
+          "SUI": -120.23,
+          "XRP": -70.22
+        }
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "name": "fib_ratio=0.236",
+      "parameters": {
+        "fib_ratio": 0.236,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 10,
+          "net_pnl_pct": -9.3,
+          "gross_pnl_pct": -8.7,
+          "cost_pct": 0.6,
+          "max_drawdown_pct": 11.3,
+          "avg_hold_bars": 41.6,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "SL": 9
+          },
+          "coin_contributions": {
+            "BTC": -22.34,
+            "ETH": -9.0,
+            "SOL": -11.04,
+            "SUI": -21.51,
+            "XRP": -28.78
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 26,
+          "net_pnl_pct": 0.3,
+          "gross_pnl_pct": 2.3,
+          "cost_pct": 1.9,
+          "max_drawdown_pct": 28.1,
+          "avg_hold_bars": 53.3,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "FIB_PIVOT_LOW_BREAK": 3,
+            "SL": 22
+          },
+          "coin_contributions": {
+            "BTC": -53.7,
+            "ETH": 56.5,
+            "SOL": -43.9,
+            "SUI": -86.37,
+            "XRP": 130.63
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 30,
+          "net_pnl_pct": -34.2,
+          "gross_pnl_pct": -32.6,
+          "cost_pct": 1.6,
+          "max_drawdown_pct": 35.7,
+          "avg_hold_bars": 314.9,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 28
+          },
+          "coin_contributions": {
+            "BTC": -16.91,
+            "ETH": -67.4,
+            "SOL": -82.82,
+            "SUI": -77.58,
+            "XRP": -97.31
+          }
+        }
+      ]
+    },
+    {
+      "name": "stop_mode=swing_low",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "swing_low",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 8,
+          "net_pnl_pct": -8.1,
+          "gross_pnl_pct": -7.9,
+          "cost_pct": 0.3,
+          "max_drawdown_pct": 7.1,
+          "avg_hold_bars": 172.2,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "SL": 6
+          },
+          "coin_contributions": {
+            "BTC": -39.24,
+            "ETH": -10.66,
+            "SOL": -17.11,
+            "SUI": -10.55,
+            "XRP": -3.86
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 28,
+          "net_pnl_pct": -20.6,
+          "gross_pnl_pct": -19.8,
+          "cost_pct": 0.8,
+          "max_drawdown_pct": 23.3,
+          "avg_hold_bars": 93.2,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "FIB_PIVOT_LOW_BREAK": 5,
+            "SL": 21
+          },
+          "coin_contributions": {
+            "BTC": -69.62,
+            "ETH": -20.33,
+            "SOL": -34.14,
+            "SUI": -44.29,
+            "XRP": -37.36
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 14,
+          "net_pnl_pct": -5.3,
+          "gross_pnl_pct": -5.0,
+          "cost_pct": 0.3,
+          "max_drawdown_pct": 11.1,
+          "avg_hold_bars": 891.1,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 10
+          },
+          "coin_contributions": {
+            "BTC": 15.16,
+            "ETH": -10.78,
+            "SOL": -58.99,
+            "SUI": -36.85,
+            "XRP": 38.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "entry_confirmation=bullish",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "bullish",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 2,
+          "net_pnl_pct": -0.9,
+          "gross_pnl_pct": -0.7,
+          "cost_pct": 0.1,
+          "max_drawdown_pct": 0.0,
+          "avg_hold_bars": 16.0,
+          "exit_reason_counts": {
+            "EOD": 2
+          },
+          "coin_contributions": {
+            "BTC": -10.1,
+            "ETH": 1.6,
+            "SOL": 0,
+            "SUI": 0,
+            "XRP": 0
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 6,
+          "net_pnl_pct": -9.7,
+          "gross_pnl_pct": -9.4,
+          "cost_pct": 0.4,
+          "max_drawdown_pct": 8.9,
+          "avg_hold_bars": 109.6,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "SL": 4
+          },
+          "coin_contributions": {
+            "BTC": -9.2,
+            "ETH": -11.67,
+            "SOL": -28.45,
+            "SUI": -22.13,
+            "XRP": -25.74
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 12,
+          "net_pnl_pct": -12.1,
+          "gross_pnl_pct": -11.4,
+          "cost_pct": 0.7,
+          "max_drawdown_pct": 13.8,
+          "avg_hold_bars": 645.9,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 9
+          },
+          "coin_contributions": {
+            "BTC": -37.49,
+            "ETH": -9.78,
+            "SOL": -49.59,
+            "SUI": -47.99,
+            "XRP": 23.79
+          }
+        }
+      ]
+    },
+    {
+      "name": "exit_mode=rr",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "rr",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 17,
+          "net_pnl_pct": -7.8,
+          "gross_pnl_pct": -6.7,
+          "cost_pct": 1.1,
+          "max_drawdown_pct": 8.9,
+          "avg_hold_bars": 11.0,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 11,
+            "TP": 3
+          },
+          "coin_contributions": {
+            "BTC": -16.08,
+            "ETH": 37.44,
+            "SOL": -35.5,
+            "SUI": -31.24,
+            "XRP": -32.47
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 41,
+          "net_pnl_pct": -17.4,
+          "gross_pnl_pct": -15.0,
+          "cost_pct": 2.5,
+          "max_drawdown_pct": 23.2,
+          "avg_hold_bars": 11.8,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 29,
+            "TP": 9
+          },
+          "coin_contributions": {
+            "BTC": -34.51,
+            "ETH": 53.37,
+            "SOL": -44.22,
+            "SUI": -97.38,
+            "XRP": -51.58
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 108,
+          "net_pnl_pct": -9.8,
+          "gross_pnl_pct": -2.5,
+          "cost_pct": 7.3,
+          "max_drawdown_pct": 26.2,
+          "avg_hold_bars": 12.3,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 72,
+            "TP": 33
+          },
+          "coin_contributions": {
+            "BTC": 145.33,
+            "ETH": 109.22,
+            "SOL": -179.87,
+            "SUI": -172.84,
+            "XRP": 0.16
+          }
+        }
+      ]
+    },
+    {
+      "name": "stop_mode=atr",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "atr",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 12,
+          "net_pnl_pct": -13.2,
+          "gross_pnl_pct": -12.7,
+          "cost_pct": 0.5,
+          "max_drawdown_pct": 12.8,
+          "avg_hold_bars": 89.3,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "SL": 10
+          },
+          "coin_contributions": {
+            "BTC": -41.05,
+            "ETH": -32.87,
+            "SOL": -27.48,
+            "SUI": -18.66,
+            "XRP": -11.68
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 32,
+          "net_pnl_pct": -22.2,
+          "gross_pnl_pct": -20.7,
+          "cost_pct": 1.5,
+          "max_drawdown_pct": 29.8,
+          "avg_hold_bars": 64.7,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "FIB_PIVOT_LOW_BREAK": 5,
+            "SL": 25
+          },
+          "coin_contributions": {
+            "BTC": -43.52,
+            "ETH": -14.98,
+            "SOL": -48.42,
+            "SUI": -58.71,
+            "XRP": -55.91
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 26,
+          "net_pnl_pct": -27.8,
+          "gross_pnl_pct": -26.8,
+          "cost_pct": 1.0,
+          "max_drawdown_pct": 28.3,
+          "avg_hold_bars": 459.6,
+          "exit_reason_counts": {
+            "EOD": 2,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 23
+          },
+          "coin_contributions": {
+            "BTC": -45.65,
+            "ETH": -58.58,
+            "SOL": -74.58,
+            "SUI": -51.82,
+            "XRP": -47.22
+          }
+        }
+      ]
+    },
+    {
+      "name": "fib_ratio=0.5",
+      "parameters": {
+        "fib_ratio": 0.5,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 17,
+          "net_pnl_pct": -19.5,
+          "gross_pnl_pct": -18.6,
+          "cost_pct": 1.0,
+          "max_drawdown_pct": 19.8,
+          "avg_hold_bars": 59.8,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 14
+          },
+          "coin_contributions": {
+            "BTC": -43.8,
+            "ETH": -46.54,
+            "SOL": -84.03,
+            "SUI": -9.55,
+            "XRP": -11.48
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 39,
+          "net_pnl_pct": -23.2,
+          "gross_pnl_pct": -20.7,
+          "cost_pct": 2.6,
+          "max_drawdown_pct": 44.1,
+          "avg_hold_bars": 60.5,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "FIB_PIVOT_LOW_BREAK": 3,
+            "SL": 33
+          },
+          "coin_contributions": {
+            "BTC": -55.88,
+            "ETH": -82.56,
+            "SOL": -165.05,
+            "SUI": -133.72,
+            "XRP": 204.79
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 36,
+          "net_pnl_pct": -41.8,
+          "gross_pnl_pct": -40.0,
+          "cost_pct": 1.8,
+          "max_drawdown_pct": 42.0,
+          "avg_hold_bars": 280.3,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 33
+          },
+          "coin_contributions": {
+            "BTC": -50.09,
+            "ETH": -93.45,
+            "SOL": -111.66,
+            "SUI": -85.1,
+            "XRP": -77.24
+          }
+        }
+      ]
+    },
+    {
+      "name": "fib_ratio=0.618",
+      "parameters": {
+        "fib_ratio": 0.618,
+        "fib_tolerance": 0.005,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 14,
+          "net_pnl_pct": -14.5,
+          "gross_pnl_pct": -13.7,
+          "cost_pct": 0.8,
+          "max_drawdown_pct": 15.6,
+          "avg_hold_bars": 75.0,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 11
+          },
+          "coin_contributions": {
+            "BTC": -33.97,
+            "ETH": -22.83,
+            "SOL": -37.79,
+            "SUI": -26.24,
+            "XRP": -24.63
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 47,
+          "net_pnl_pct": -23.7,
+          "gross_pnl_pct": -20.6,
+          "cost_pct": 3.1,
+          "max_drawdown_pct": 44.6,
+          "avg_hold_bars": 44.4,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "FIB_PIVOT_LOW_BREAK": 4,
+            "SL": 40
+          },
+          "coin_contributions": {
+            "BTC": -74.89,
+            "ETH": -86.24,
+            "SOL": -132.0,
+            "SUI": -122.1,
+            "XRP": 178.17
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 26,
+          "net_pnl_pct": -27.8,
+          "gross_pnl_pct": -26.4,
+          "cost_pct": 1.4,
+          "max_drawdown_pct": 32.4,
+          "avg_hold_bars": 448.9,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 22
+          },
+          "coin_contributions": {
+            "BTC": 12.75,
+            "ETH": -48.46,
+            "SOL": -58.95,
+            "SUI": -131.49,
+            "XRP": -51.97
+          }
+        }
+      ]
+    },
+    {
+      "name": "fib_tolerance=0.015",
+      "parameters": {
+        "fib_ratio": 0.382,
+        "fib_tolerance": 0.015,
+        "stop_pct": 0.02,
+        "stop_mode": "fixed_pct",
+        "trend_mode": "ema_and_slope",
+        "entry_confirmation": "touch",
+        "exit_mode": "pivot_break",
+        "rr_multiple": 3.0
+      },
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 8,
+          "net_pnl_pct": -11.6,
+          "gross_pnl_pct": -11.1,
+          "cost_pct": 0.5,
+          "max_drawdown_pct": 11.6,
+          "avg_hold_bars": 42.6,
+          "exit_reason_counts": {
+            "SL": 8
+          },
+          "coin_contributions": {
+            "BTC": -18.23,
+            "ETH": -41.82,
+            "SOL": -23.1,
+            "SUI": -21.5,
+            "XRP": -11.13
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 19,
+          "net_pnl_pct": -26.2,
+          "gross_pnl_pct": -25.2,
+          "cost_pct": 1.1,
+          "max_drawdown_pct": 26.2,
+          "avg_hold_bars": 32.7,
+          "exit_reason_counts": {
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 18
+          },
+          "coin_contributions": {
+            "BTC": -35.19,
+            "ETH": -71.41,
+            "SOL": -84.68,
+            "SUI": -45.62,
+            "XRP": -25.28
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 24,
+          "net_pnl_pct": -32.5,
+          "gross_pnl_pct": -31.2,
+          "cost_pct": 1.3,
+          "max_drawdown_pct": 32.5,
+          "avg_hold_bars": 372.1,
+          "exit_reason_counts": {
+            "SL": 24
+          },
+          "coin_contributions": {
+            "BTC": -10.48,
+            "ETH": -65.36,
+            "SOL": -107.38,
+            "SUI": -31.8,
+            "XRP": -110.05
+          }
+        }
+      ]
+    }
+  ]
+}

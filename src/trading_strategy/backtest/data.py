@@ -14,6 +14,10 @@ def load_historical_data(path=DATA_PATH, *, max_days=None):
 
 
 def normalize_data_map(data_map, *, max_days=None):
+    # Hyperliquid clean-room captures wrap the coin map under ``data``;
+    # preserve support for the canonical flat historical-price fixture too.
+    if isinstance(data_map, dict) and isinstance(data_map.get("data"), dict):
+        data_map = data_map["data"]
     normalized = {}
     for coin, bars in (data_map or {}).items():
         if not isinstance(bars, list):

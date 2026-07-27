@@ -10,6 +10,7 @@ from .definitions import (
     ShortBreakdownParameters,
     StrategyDefinition,
     TrendPullbackReclaimParameters,
+    TrendPullbackFibParameters,
     TrendParameters,
 )
 from .cross_sectional_momentum import (
@@ -23,6 +24,7 @@ from .intraday_momentum import IntradayMomentumStrategy
 from .neutral_exhaustion_reclaim import NeutralExhaustionReclaimStrategy
 from .short_breakdown import ShortBreakdownStrategy
 from .trend_pullback_reclaim import TrendPullbackReclaimStrategy
+from .trend_pullback_fib import TrendPullbackFibStrategy
 from .legacy_unified import LegacyUnifiedStrategy
 from .trend import (
     TrendStrategy,
@@ -72,6 +74,15 @@ _STRATEGY_DEFINITIONS = {
         default_timeframe="4h",
         min_bars=100,
         context_bars=120,
+    ),
+    "trend_pullback_fib": StrategyDefinition(
+        name="trend_pullback_fib",
+        factory=TrendPullbackFibStrategy,
+        parameter_type=TrendPullbackFibParameters,
+        capabilities=frozenset({"long_only", "state_exit", "protective_sl", "research_only"}),
+        default_timeframe="4h",
+        min_bars=130,
+        context_bars=240,
     ),
     "short_breakdown": StrategyDefinition(
         name="short_breakdown",
@@ -152,6 +163,7 @@ __all__ = [
     "StrategyDefinition",
     "StrategySignal",
     "TrendStrategy",
+    "TrendPullbackFibStrategy",
     "available_strategy_names",
     "build_exit_policy",
     "build_execution_plan",

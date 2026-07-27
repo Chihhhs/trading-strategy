@@ -14,9 +14,11 @@ def _append_equity(equity_curve, state, peak_balance):
 
 
 def _build_position(coin, signal, current_price, current_bar, state, config, strategy, window):
+    raw_signal = signal_value(signal, "raw", {}) or {}
+    entry_price = float(raw_signal.get("entry_price") or current_price)
     size = calc_position_size(
         state["balance"],
-        current_price,
+        entry_price,
         signal_value(signal, "sl"),
         leverage=config.leverage,
         risk_pct=config.risk_pct,
@@ -26,7 +28,7 @@ def _build_position(coin, signal, current_price, current_bar, state, config, str
     position = {
         "coin": coin,
         "direction": signal_value(signal, "direction"),
-        "entry": current_price,
+        "entry": entry_price,
         "size": size,
         "tp": signal_value(signal, "tp"),
         "sl": signal_value(signal, "sl"),

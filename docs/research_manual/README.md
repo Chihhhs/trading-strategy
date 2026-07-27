@@ -42,6 +42,7 @@ For the current permission boundary, read [`../../.agents/current_decisions.md`]
 | [16_low_capital_snowball_route](16_low_capital_snowball_route_2026-07-22.md) | Route 37 capital-feasibility baseline | Requires matched-contract comparison before further sizing work |
 | [17_non_crypto_hyperliquid_news_strategy](17_non_crypto_hyperliquid_news_strategy_2026-07-24.md) | HIP-3 stock/oil news research line | Separate `new_alpha_research`; paper/research only |
 | [18_entry_quality_routes](18_entry_quality_routes_2026-07-24.md) | Entry-continuation routes 38-40 | Forward research-only; no exchange orders |
+| [22_trend_pullback_fib_4h](22_trend_pullback_fib_4h_2026-07-27.md) | Supplied 4H Fib pullback implementation and test | Negative research evidence; no paper/live |
 
 ## Status rules
 

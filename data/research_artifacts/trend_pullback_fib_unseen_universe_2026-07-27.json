@@ -1,0 +1,211 @@
+{
+  "coins": [
+    "AAVE",
+    "NEAR",
+    "ONDO",
+    "UNI",
+    "kBONK"
+  ],
+  "rows": [
+    {
+      "name": "baseline",
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 10,
+          "net_pnl_pct": 32.6,
+          "gross_pnl_pct": 33.2,
+          "cost_pct": 0.6,
+          "max_drawdown_pct": 10.4,
+          "avg_hold_bars": 128.1,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 7
+          },
+          "coin_contributions": {
+            "AAVE": -38.74,
+            "NEAR": 269.48,
+            "ONDO": 124.72,
+            "UNI": -29.55,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 27,
+          "net_pnl_pct": 41.8,
+          "gross_pnl_pct": 43.7,
+          "cost_pct": 1.9,
+          "max_drawdown_pct": 25.5,
+          "avg_hold_bars": 65.3,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "FIB_PIVOT_LOW_BREAK": 3,
+            "SL": 21
+          },
+          "coin_contributions": {
+            "AAVE": -48.49,
+            "NEAR": 279.75,
+            "ONDO": 90.26,
+            "UNI": 96.21,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 55,
+          "net_pnl_pct": -46.5,
+          "gross_pnl_pct": -44.3,
+          "cost_pct": 2.2,
+          "max_drawdown_pct": 63.9,
+          "avg_hold_bars": 79.2,
+          "exit_reason_counts": {
+            "EOD": 3,
+            "SL": 52
+          },
+          "coin_contributions": {
+            "AAVE": -216.81,
+            "NEAR": -52.76,
+            "ONDO": -51.35,
+            "UNI": -144.36,
+            "kBONK": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "fib0236_rr",
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 11,
+          "net_pnl_pct": -11.6,
+          "gross_pnl_pct": -11.0,
+          "cost_pct": 0.7,
+          "max_drawdown_pct": 11.9,
+          "avg_hold_bars": 9.9,
+          "exit_reason_counts": {
+            "SL": 9,
+            "TP": 2
+          },
+          "coin_contributions": {
+            "AAVE": -112.5,
+            "NEAR": -19.11,
+            "ONDO": 0.78,
+            "UNI": 14.41,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 26,
+          "net_pnl_pct": -18.5,
+          "gross_pnl_pct": -16.9,
+          "cost_pct": 1.6,
+          "max_drawdown_pct": 24.9,
+          "avg_hold_bars": 8.3,
+          "exit_reason_counts": {
+            "SL": 20,
+            "TP": 6
+          },
+          "coin_contributions": {
+            "AAVE": -147.17,
+            "NEAR": -94.39,
+            "ONDO": 69.75,
+            "UNI": -12.99,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 65,
+          "net_pnl_pct": -37.1,
+          "gross_pnl_pct": -33.6,
+          "cost_pct": 3.5,
+          "max_drawdown_pct": 39.7,
+          "avg_hold_bars": 6.7,
+          "exit_reason_counts": {
+            "SL": 51,
+            "TP": 14
+          },
+          "coin_contributions": {
+            "AAVE": -163.22,
+            "NEAR": -163.24,
+            "ONDO": 45.53,
+            "UNI": -89.68,
+            "kBONK": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "fib0236_swing_low_rr",
+      "windows": [
+        {
+          "window": 1200,
+          "trades": 9,
+          "net_pnl_pct": -8.6,
+          "gross_pnl_pct": -8.4,
+          "cost_pct": 0.2,
+          "max_drawdown_pct": 9.3,
+          "avg_hold_bars": 23.6,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "SL": 8
+          },
+          "coin_contributions": {
+            "AAVE": -56.0,
+            "NEAR": -12.2,
+            "ONDO": -24.32,
+            "UNI": 6.68,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 2400,
+          "trades": 20,
+          "net_pnl_pct": -6.0,
+          "gross_pnl_pct": -5.5,
+          "cost_pct": 0.4,
+          "max_drawdown_pct": 10.7,
+          "avg_hold_bars": 44.8,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 15,
+            "TP": 3
+          },
+          "coin_contributions": {
+            "AAVE": -83.92,
+            "NEAR": 10.68,
+            "ONDO": -9.78,
+            "UNI": 23.41,
+            "kBONK": 0
+          }
+        },
+        {
+          "window": 4800,
+          "trades": 43,
+          "net_pnl_pct": -3.1,
+          "gross_pnl_pct": -2.2,
+          "cost_pct": 0.9,
+          "max_drawdown_pct": 18.9,
+          "avg_hold_bars": 88.4,
+          "exit_reason_counts": {
+            "EOD": 1,
+            "FIB_PIVOT_LOW_BREAK": 1,
+            "SL": 31,
+            "TP": 10
+          },
+          "coin_contributions": {
+            "AAVE": -113.47,
+            "NEAR": 22.14,
+            "ONDO": 19.23,
+            "UNI": 41.51,
+            "kBONK": 0
+          }
+        }
+      ]
+    }
+  ]
+}
