@@ -1,0 +1,1 @@
+{"counts": {"collector_cycles": 4, "event_rows": 0, "l2_snapshots": 4, "malformed_lines": 0, "successful_cycles": 4, "trades": 40}, "decision": "NEXT", "orders_enabled": false, "qa_status": "PASS_RAW_UNDERPOWERED", "record_type": "research_decision", "research_id": "order_absorption_v1", "schema_version": 1}

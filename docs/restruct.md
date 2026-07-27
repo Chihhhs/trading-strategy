@@ -18,12 +18,14 @@
 ```bash
 python apps/runners/live_runner.py --live
 python apps/runners/paper_runner.py
+python apps/runners/momentum_shadow_runner.py
 python backtest/backtest_runner.py --coins BTC,ETH --strategy trend --max-days 240
 ```
 
 ## App Imports
 
 - `apps/runners/live_runner.py` does not implement trading logic itself; it bootstraps `trading_strategy.live.main`.
+- `apps/runners/momentum_shadow_runner.py` emits isolated cross-sectional targets and advances a resumable fixed-unit paper ledger; it has no exchange-order path and always records `execution_authorized=false`.
 - `apps/runners/paper_collector.py` caches every active Hyperliquid market without decisions or positions; `apps/runners/paper_runner.py` observes Decisions and Market Context; `apps/runners/paper_execution_runner.py` simulates the fixed live 38-coin contract. Each profile has a separate state and event-log directory.
 - `apps/live_config.py` remains an app-side override file and mutates `trading_strategy.live.config`.
   Its `LIVE_UNIVERSE` is the fixed 38-coin runtime entry contract (frozen
@@ -49,6 +51,15 @@ Current reusable module layout:
   - trend stop, trailing, and failure helpers
 - `src/trading_strategy/backtest/`
   - reusable backtest package
+  - `cross_sectional.py` evaluates portfolio-ranked strategies that cannot be represented by the per-coin engine
+  - `independent_lab.py` is an isolated research harness with direct public-data fixtures, locked holdouts, and no paper/live adapter
+  - `overlapping_momentum.py` exposes the approved shadow candidate through the typed experiment adapter
+- `src/trading_strategy/backtest/order_absorption.py`
+  - research-only normalization and append-only record helpers for the
+    `order_absorption_v1` data contract
+- `src/trading_strategy/backtest/persistent_order_execution.py`
+  - research-only normalization and append-only record helpers for the
+    `persistent_order_execution_v1` data contract
 - `src/trading_strategy/experiments/`
   - typed experiment specs, JSON manifest validation, result and promotion contracts
   - adapters translate one validated spec into backtest or approval-gated paper execution
@@ -77,7 +88,13 @@ Current reusable module layout:
 - Position lifecycle helpers live in `positions/`.
 - `strategies/legacy_unified_helpers.py` contains the retained legacy strategy implementation only.
 - Experiment orchestration belongs in `experiments/`; strategy-specific parameters belong beside strategy definitions.
+- Strategies with the `cross_sectional` capability are routed by the backtest adapter to a portfolio evaluator; they are not silently approximated as independent per-coin signals.
 - `market_context.py` is a research-only, causal classifier used by the backtest trend wrapper; it must not alter live behavior without a separate review.
+- `order_absorption_v1` is a separate data-capture and event-study contract. It
+  must not consume legacy paper/live ledgers or feed the live engine directly.
+- `persistent_order_execution_v1` is a separate trade-flow capture and
+  event-study contract. It must not consume `order_absorption_v1`, legacy
+  paper/live ledgers, or feed the live engine directly.
 
 ## Cleanup Performed
 

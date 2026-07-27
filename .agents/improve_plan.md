@@ -4,6 +4,20 @@ Last updated: 2026-07-16
 
 This is the active execution queue. Historical results and detailed research backlogs belong in `docs/research_manual/` and `.agents/current_decisions.md`.
 
+## Research direction reset (2026-07-26)
+
+- Active new-alpha sequence is `order_absorption_v1` followed by
+  `persistent_order_execution_v1`: collect isolated raw Hyperliquid records,
+  validate each data contract, then run each predeclared event study. The
+  persistent-flow replay is now implemented but remains `HOLD` until the
+  failed capture segment is separated and clean historical/OOS evidence exists.
+  A clean derived segment now passes raw QA, but remains underpowered with no
+  complete 15-minute outcomes.
+- Existing research routes and candidates remain immutable evidence but are
+  archived for this direction reset; do not tune or wire them into paper/live.
+- Live Trend configuration, paper ledgers, protection, and execution
+  authorization are unchanged.
+
 ## Current Spec
 
 Task class: strategy architecture, with live-safety documentation impact.
@@ -86,8 +100,11 @@ cap is the same two positions as live. Collector and observer have no position c
 
 ## Deferred Research
 
+- Clean-room cross-sectional strength: typed experiment support is implemented, but both the raw and breadth-gated versions are rejected. Keep them research-only; do not tune further on the inspected 1000-day fixture.
+- Independent search: the 4h 14-day cross-sectional momentum family also passed fixed-contract and exchange-rounded replay. A resumable, fail-closed, fixed-ten-asset paper ledger is implemented with no order API. Collect forward paper observations next; do not change live config or place exchange orders.
 - Trend: fixed 38-coin attribution supports one RSI-ceiling diagnostic. It improved the relative 120/180/240d windows but is not promotable because of a four-trade 120d sample and 240d coin concentration. Next action is one stricter OOS/absolute-performance validation only; no paper/live change.
 - Short-cycle alpha: `intraday_momentum` remains a negative control; VWAP is research-only. Follow the frozen OOS and random-baseline process in `docs/research_manual/08_short_cycle_strategy_diagnosis_2026-07-14.md`.
+- Entry quality: Routes 38-40 are isolated forward ledgers for two-bar leader persistence, a higher switch margin, and a longer trend confirmation. Routes 41-44 are backtest-only follow-ups for momentum floors, volatility-normalized ranking, and re-entry cooldown; they beat Route 30 on the inspected holdout but are not fresh OOS evidence. Keep Route 30/31 unchanged, validate 30/41/42/43 on a newly fingerprinted boundary, and preserve `execution_authorized=false` until the documented forward gate is met.
 - Funding, basis, OI, and L2 remain context or observe-only inputs. See `.agents/current_decisions.md` for their evidence and constraints.
 
 ## Do Not Revisit Without New Evidence

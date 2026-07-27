@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "15m": {
+      "count": 58,
+      "mean_signed_return_bps": -1.7985966713948218,
+      "median_signed_return_bps": -5.20635257506008
+    },
+    "1m": {
+      "count": 63,
+      "mean_signed_return_bps": 0.3091503664640017,
+      "median_signed_return_bps": -0.0
+    },
+    "5m": {
+      "count": 59,
+      "mean_signed_return_bps": -0.8553701684289613,
+      "median_signed_return_bps": -1.395576024003642
+    }
+  },
+  "counts": {
+    "complete_events": 0,
+    "events": 33,
+    "flow_buckets": 160,
+    "mid_snapshots": 444,
+    "trades": 2926
+  },
+  "coverage": {
+    "mid_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "trade_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ]
+  },
+  "decision": "HOLD",
+  "hypothesis": "persistent one-sided flow increases short-horizon continuation",
+  "limitations": [
+    "This result is research-only and cannot authorize paper/live execution.",
+    "REST capture is not a complete historical tape; short samples are underpowered.",
+    "B/A side mapping is an explicit transform assumption and must be validated before promotion."
+  ],
+  "outcomes": {
+    "15m": {
+      "count": 16,
+      "mean_net_return_bps": -23.508157484464196,
+      "mean_signed_return_bps": -10.508157484464196
+    },
+    "1m": {
+      "count": 11,
+      "mean_net_return_bps": -12.322241095603161,
+      "mean_signed_return_bps": 0.6777589043968383
+    },
+    "5m": {
+      "count": 12,
+      "mean_net_return_bps": -15.934138026968736,
+      "mean_signed_return_bps": -2.9341380269687356
+    }
+  },
+  "parameters": {
+    "bucket_ms": 60000,
+    "consecutive_buckets": 2,
+    "cost_bps_round_trip": 13.0,
+    "horizons_ms": [
+      60000,
+      300000,
+      900000
+    ],
+    "max_target_lag_ms": 30000,
+    "min_abs_imbalance": 0.6,
+    "min_trade_count": 3,
+    "minimum_completed_events": 30,
+    "side_mapping": "B=+1,A=-1"
+  },
+  "record_type": "event_study_report",
+  "research_id": "persistent_order_execution_v1",
+  "schema_version": 1
+}

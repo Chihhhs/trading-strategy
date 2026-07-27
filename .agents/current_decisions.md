@@ -1,6 +1,6 @@
 # Current Decisions For Agents
 
-Last updated: 2026-07-16
+Last updated: 2026-07-24
 
 Purpose: this file is the current decision register for repo agents. Prefer it over older narrative sections in `.agents/improve_plan.md` or historical research docs when deciding what is allowed next.
 
@@ -37,6 +37,18 @@ Research modes are defined in `.agents/research_modes.md`: `optimize_existing_tr
 - Strategy promotion path is always: research -> cost-adjusted backtest -> gate -> bounded paper observation -> explicit live review.
 - No research candidate may change live config without a separate live-safety review.
 
+## Research Direction Reset (2026-07-26)
+
+- The active new-alpha sequence starts with `order_absorption_v1` and then
+  `persistent_order_execution_v1`. Each owns append-only public Hyperliquid
+  records, a separate event ledger, and an independent QA decision.
+- Prior Trend diagnostics, Routes 30-44, Route 37, intraday/VWAP,
+  cross-sectional, funding/basis, and legacy microstructure observations are
+  archived evidence for this direction reset. They are not new baselines and
+  must not be tuned, wired, or promoted unless explicitly reopened.
+- This reset does not change the current live Trend runtime, paper ledgers,
+  protection rules, or `execution_authorized` state.
+
 ## Current Work Priority
 
 | Priority | Area | Current decision | Allowed next action | Evidence |
@@ -51,8 +63,14 @@ Research modes are defined in `.agents/research_modes.md`: `optimize_existing_tr
 | P1 | Intraday momentum | `new_alpha_research`; rejected for paper/live. Keep only as a wiring baseline and negative control. | Measurement integrity, frozen short-cycle baselines, one-factor ablation, and research reports only. | `.agents/research_modes.md`, `docs/research_manual/08_short_cycle_strategy_diagnosis_2026-07-14.md` |
 | P1 | Intraday turnover | Turnover reduction alone is not enough. Current issue is negative or weak raw edge plus 13 bps round-trip cost. | Collect per-trade diagnostics and compare frozen candidates. Do not promote if net PnL remains negative. | `docs/research_manual/08_short_cycle_strategy_diagnosis_2026-07-14.md` |
 | P1 | VWAP reversion | Research candidate only. Recent 12/24-bar windows improved, older windows failed. | Test regime/session-conditioned variants with OOS and random baseline. | `docs/research_manual/08_short_cycle_strategy_diagnosis_2026-07-14.md` |
+| P1 | Clean-room cross-sectional strength | `new_alpha_research`; v1 and breadth-gated v2 are rejected. V2 lowers drawdown but remains negative over 300/600 days and its latest window is not clean OOS after diagnosis. | Preserve as negative evidence. Reopen only with a genuinely new OOS period or forward observation; no paper/live wiring. | `docs/research_manual/12_clean_room_cross_sectional_strength_2026-07-17.md` |
+| P1 | Cross-sectional momentum | The 4h 14-day market-neutral momentum portfolio passed development, normal/stressed anchors, locked holdout, fixed-unit accounting, and lot-size/minimum-notional replay. The exchange-constrained holdout returned +16.32% net with 7.43% max DD at 1,000 USDC. | Run only the isolated fixed-ten-asset paper ledger with `execution_authorized=false`; collect forward evidence. No exchange orders or live-config change until execution reconciliation, point-in-time review, and separate live-safety approval. | `docs/research_manual/14_cross_sectional_momentum_shadow_2026-07-17.md`, `data/research_artifacts/cross_sectional_momentum_fixed_unit_replay.json` |
+| P1 | Clean-room 4h selector | Route 30 and the weaker volume-state Route 31 remain the validated 50-USDC paper baselines. Trade attribution showed initial failures dominate losing PnL; routes 32-34 failed the repeatedly inspected OOS benchmark, Route 35 found no incremental value from persistent volume/volatility expansion, and Route 36 found no development-consistent improvement from BTC-residual or cross-sectional excess momentum. Routes 38-40 are user-approved, isolated entry-quality forward ledgers on the new boundary; their known-fixture diagnostic replay did not beat Route 30, and Route 40 breached the stress drawdown boundary. Routes 41-44 are additional backtest-only hypotheses from the same review; they beat Route 30 on the inspected holdout, but this is not fresh OOS evidence. | Keep Route 30/31 unchanged. Keep Routes 38-44 research-only. Do not select or wire any route from the inspected fixture or current forward sample; first rerun Routes 30/41/42/43 on a newly fingerprinted OOS boundary under the same costs and gate. `execution_authorized` remains false. | `docs/research_manual/15_low_capital_route_log_2026-07-18.md`, `docs/research_manual/18_entry_quality_routes_2026-07-24.md`, `docs/research_manual/19_entry_quality_followup_2026-07-24.md`, `data/research_artifacts/backtesting_py_live38_4h_entry_quality_routes_2026-07-24.json` |
+| P1 | Low-capital snowball research | Route 37's first clean-room feasibility baseline used a new 38-coin Hyperliquid snapshot. At 50 USDC it returned +3.97% under 10 bps stress on the locked 300-bar holdout, with -18.44% MTM drawdown and zero minimum-order skips; 25 USDC failed with -5.66% and 200 skips. The canonical live diagnostic was negative but used a different Binance fixture, timeframe, capital, leverage, and cost contract, so Route 37 has not yet been proven better than live. | First produce a same-input, matched-contract live-like comparison. Then run the predeclared 25/50/75/90% sizing grid only on a newly fingerprinted forward boundary; do not select on the inspected holdout. No paper/live wiring, exchange orders, or `execution_authorized=true`. | `docs/research_manual/16_low_capital_snowball_route_2026-07-22.md`, `data/research_artifacts/route37_capital_feasibility_baseline_holdout_2026-07-22.json`, `experiments/live_trend_baseline_38.json` |
 | P2 | Funding/basis/OI | Monitor and research context. Not standalone live alpha. | Improve data coverage, test as blocker/confidence modifier, keep live disabled. | `docs/research_manual/07_carry_funding_basis_backtest.md` |
 | P2 | L2/microstructure | Observe-only unless replay evidence proves value. | Collect spread, depth, imbalance, and adverse-selection diagnostics. | `docs/research_manual/06_alpha_discovery_plan.md` |
+| P1 | Order absorption v1 | New active research direction. Raw trade/L2 capture is being established; no event study or execution approval exists. | Collect and QA isolated records under `data/research/order_absorption_v1/`; then freeze event thresholds and run a separate replay. | `docs/research_manual/20_order_absorption_v1.md` |
+| P1 | Persistent order execution v1 | Event replay is implemented and remains research-only. The mixed capture has 2,926 trades and 336 retained collector-error rows from an earlier L2 normalizer bug. The derived clean segment has 1,244 trades, 12 events, and no 15m outcomes; its event replay remains `HOLD`. | Keep `HOLD`. Use the clean segment only for plumbing diagnostics, then obtain a complete point-in-time tape or a clean longer capture and rerun with frozen side mapping, time split, matched baseline, placebo, and OOS. No paper/live wiring. | `docs/research_manual/21_persistent_order_execution_v1.md`, `data/research/persistent_order_execution_v1_clean/event_study_report.json` |
 
 ## Rejected Or Retired Paths
 

@@ -2,12 +2,27 @@
 
 from .base import BaseStrategy, Strategy, StrategyContext, StrategySignal
 from .definitions import (
+    CrossSectionalMomentumParameters,
+    CrossSectionalStrengthParameters,
     IntradayMomentumParameters,
     LegacyUnifiedParameters,
+    NeutralExhaustionReclaimParameters,
+    ShortBreakdownParameters,
     StrategyDefinition,
+    TrendPullbackReclaimParameters,
     TrendParameters,
 )
+from .cross_sectional_momentum import (
+    CrossSectionalMomentumStrategy,
+    build_execution_plan,
+    overlapping_momentum_weights,
+    reconcile_execution_plan,
+)
+from .cross_sectional_strength import CrossSectionalStrengthStrategy
 from .intraday_momentum import IntradayMomentumStrategy
+from .neutral_exhaustion_reclaim import NeutralExhaustionReclaimStrategy
+from .short_breakdown import ShortBreakdownStrategy
+from .trend_pullback_reclaim import TrendPullbackReclaimStrategy
 from .legacy_unified import LegacyUnifiedStrategy
 from .trend import (
     TrendStrategy,
@@ -22,6 +37,24 @@ from .trend import (
 
 
 _STRATEGY_DEFINITIONS = {
+    "cross_sectional_momentum": StrategyDefinition(
+        name="cross_sectional_momentum",
+        factory=CrossSectionalMomentumStrategy,
+        parameter_type=CrossSectionalMomentumParameters,
+        capabilities=frozenset({"cross_sectional", "market_neutral", "overlapping_portfolio", "funding_aware"}),
+        default_timeframe="4h",
+        min_bars=121,
+        context_bars=None,
+    ),
+    "cross_sectional_strength": StrategyDefinition(
+        name="cross_sectional_strength",
+        factory=CrossSectionalStrengthStrategy,
+        parameter_type=CrossSectionalStrengthParameters,
+        capabilities=frozenset({"cross_sectional", "long_only", "cash_filter"}),
+        default_timeframe="1d",
+        min_bars=92,
+        context_bars=None,
+    ),
     "intraday_momentum": StrategyDefinition(
         name="intraday_momentum",
         factory=IntradayMomentumStrategy,
@@ -30,6 +63,33 @@ _STRATEGY_DEFINITIONS = {
         default_timeframe="15m",
         min_bars=50,
         context_bars=90,
+    ),
+    "trend_pullback_reclaim": StrategyDefinition(
+        name="trend_pullback_reclaim",
+        factory=TrendPullbackReclaimStrategy,
+        parameter_type=TrendPullbackReclaimParameters,
+        capabilities=frozenset({"long_only", "state_exit", "protective_sl", "short_horizon"}),
+        default_timeframe="4h",
+        min_bars=100,
+        context_bars=120,
+    ),
+    "short_breakdown": StrategyDefinition(
+        name="short_breakdown",
+        factory=ShortBreakdownStrategy,
+        parameter_type=ShortBreakdownParameters,
+        capabilities=frozenset({"short_only", "state_exit", "protective_sl", "short_horizon"}),
+        default_timeframe="4h",
+        min_bars=100,
+        context_bars=120,
+    ),
+    "neutral_exhaustion_reclaim": StrategyDefinition(
+        name="neutral_exhaustion_reclaim",
+        factory=NeutralExhaustionReclaimStrategy,
+        parameter_type=NeutralExhaustionReclaimParameters,
+        capabilities=frozenset({"long_only", "state_exit", "protective_sl", "short_horizon"}),
+        default_timeframe="4h",
+        min_bars=60,
+        context_bars=100,
     ),
     "legacy_unified": StrategyDefinition(
         name="legacy_unified",
@@ -83,6 +143,8 @@ def resolve_strategy(name="trend"):
 
 __all__ = [
     "BaseStrategy",
+    "CrossSectionalMomentumStrategy",
+    "CrossSectionalStrengthStrategy",
     "IntradayMomentumStrategy",
     "LegacyUnifiedStrategy",
     "Strategy",
@@ -92,6 +154,7 @@ __all__ = [
     "TrendStrategy",
     "available_strategy_names",
     "build_exit_policy",
+    "build_execution_plan",
     "evaluate_trend_entry_eligibility",
     "generate_raw_trend_candidate",
     "generate_trend_signal",
@@ -100,5 +163,7 @@ __all__ = [
     "get_strategy_definition",
     "get_trend_structure_context",
     "is_signal_blocked_by_btc_filter",
+    "overlapping_momentum_weights",
+    "reconcile_execution_plan",
     "resolve_strategy",
 ]

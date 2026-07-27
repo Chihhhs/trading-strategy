@@ -88,6 +88,48 @@ class IntradayMomentumParameters:
 
 
 @dataclass(frozen=True)
+class TrendPullbackReclaimParameters:
+    timeframe: str = "4h"
+    pullback_lookback: int = 6
+    entry_drawdown: float = 0.02
+    trend_lookback: int = 84
+    minimum_trend: float = 0.0
+    exit_recovery: float = 0.0
+    maximum_entry_funding_payment: float = 0.0000125
+    atr_period: int = 14
+    stop_atr_multiple: float = 3.0
+    max_hold_days: int | None = None
+
+
+@dataclass(frozen=True)
+class ShortBreakdownParameters:
+    timeframe: str = "4h"
+    lookback: int = 12
+    entry_drawdown: float = 0.01
+    trend_lookback: int = 84
+    minimum_downtrend: float = 0.0
+    exit_recovery: float = 0.0
+    maximum_entry_funding_payment: float = -0.0000125
+    atr_period: int = 14
+    stop_atr_multiple: float = 3.0
+    max_hold_days: int | None = None
+
+
+@dataclass(frozen=True)
+class NeutralExhaustionReclaimParameters:
+    timeframe: str = "4h"
+    pullback_lookback: int = 12
+    entry_drawdown: float = 0.02
+    trend_lookback: int = 42
+    maximum_abs_trend: float = 0.10
+    exit_recovery: float = 0.01
+    maximum_entry_funding_payment: float = 0.0000125
+    atr_period: int = 14
+    stop_atr_multiple: float = 3.0
+    max_hold_days: int | None = None
+
+
+@dataclass(frozen=True)
 class LegacyUnifiedParameters:
     timeframe: str = "1d"
     min_score: int = 4
@@ -95,6 +137,27 @@ class LegacyUnifiedParameters:
     intrabar_fill_policy: str = "stop_first"
     price_position_filter_enabled: bool = True
     dead_cat_filter_enabled: bool = True
+
+
+@dataclass(frozen=True)
+class CrossSectionalStrengthParameters:
+    timeframe: str = "1d"
+    lookback_days: int = 90
+    rebalance_days: int = 7
+    top_n: int = 5
+    min_momentum_pct: float = 0.0
+    min_positive_fraction: float = 0.5
+
+
+@dataclass(frozen=True)
+class CrossSectionalMomentumParameters:
+    timeframe: str = "4h"
+    lookback_bars: int = 84
+    rebalance_bars: int = 6
+    top_n: int = 3
+    overlap_cohorts: int = 7
+    cohort_spacing_bars: int = 6
+    rebalance_hour_utc: int = 0
 
 
 def _validate_parameter_types(name: str, parameter_type: type, values: dict[str, Any]):
