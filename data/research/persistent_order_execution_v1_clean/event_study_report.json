@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "15m": {
+      "count": 0,
+      "mean_signed_return_bps": null,
+      "median_signed_return_bps": null
+    },
+    "1m": {
+      "count": 56,
+      "mean_signed_return_bps": 0.152013777712274,
+      "median_signed_return_bps": -0.0
+    },
+    "5m": {
+      "count": 40,
+      "mean_signed_return_bps": -0.9451034967971339,
+      "median_signed_return_bps": -1.1629439555316257
+    }
+  },
+  "counts": {
+    "complete_events": 0,
+    "events": 12,
+    "flow_buckets": 64,
+    "mid_snapshots": 356,
+    "trades": 1244
+  },
+  "coverage": {
+    "mid_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "trade_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ]
+  },
+  "decision": "HOLD",
+  "hypothesis": "persistent one-sided flow increases short-horizon continuation",
+  "limitations": [
+    "This result is research-only and cannot authorize paper/live execution.",
+    "REST capture is not a complete historical tape; short samples are underpowered.",
+    "B/A side mapping is an explicit transform assumption and must be validated before promotion."
+  ],
+  "outcomes": {
+    "15m": {
+      "count": 0,
+      "mean_net_return_bps": null,
+      "mean_signed_return_bps": null
+    },
+    "1m": {
+      "count": 10,
+      "mean_net_return_bps": -12.413477210569944,
+      "mean_signed_return_bps": 0.5865227894300551
+    },
+    "5m": {
+      "count": 6,
+      "mean_net_return_bps": -12.316019466265766,
+      "mean_signed_return_bps": 0.6839805337342334
+    }
+  },
+  "parameters": {
+    "bucket_ms": 60000,
+    "consecutive_buckets": 2,
+    "cost_bps_round_trip": 13.0,
+    "horizons_ms": [
+      60000,
+      300000,
+      900000
+    ],
+    "max_target_lag_ms": 30000,
+    "min_abs_imbalance": 0.6,
+    "min_trade_count": 3,
+    "minimum_completed_events": 30,
+    "side_mapping": "B=+1,A=-1"
+  },
+  "record_type": "event_study_report",
+  "research_id": "persistent_order_execution_v1",
+  "schema_version": 1
+}

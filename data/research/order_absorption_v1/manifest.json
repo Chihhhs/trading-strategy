@@ -1,0 +1,33 @@
+{
+  "capture_mode": "bounded_rest_polling",
+  "coins": [
+    "BNB",
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "duration_seconds": 0.0,
+  "event_file": "event_ledger.jsonl",
+  "derived_files": ["qa_report.json", "research_log.jsonl"],
+  "derived_files": ["qa_report.json", "research_log.jsonl"],
+  "identity_claims": false,
+  "interval_seconds": 5.0,
+  "log_file": "collector_log.jsonl",
+  "market_type": "perpetual",
+  "notes": [
+    "REST recentTrades is a polling sample, not a complete historical tape.",
+    "Exchange side is preserved as raw metadata; aggressive-side mapping is a separate research step.",
+    "Do not mix this dataset with legacy data/l2_observations or paper/live ledgers."
+  ],
+  "orders_enabled": false,
+  "raw_files": [
+    "l2_snapshots.jsonl",
+    "trades.jsonl"
+  ],
+  "research_id": "order_absorption_v1",
+  "schema_version": 1,
+  "source": "Hyperliquid public info endpoint",
+  "status": "collecting",
+  "timezone": "UTC",
+  "venue": "hyperliquid"
+}

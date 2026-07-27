@@ -4,6 +4,20 @@ Last updated: 2026-07-16
 
 This is the active execution queue. Historical results and detailed research backlogs belong in `docs/research_manual/` and `.agents/current_decisions.md`.
 
+## Research direction reset (2026-07-26)
+
+- Active new-alpha sequence is `order_absorption_v1` followed by
+  `persistent_order_execution_v1`: collect isolated raw Hyperliquid records,
+  validate each data contract, then run each predeclared event study. The
+  persistent-flow replay is now implemented but remains `HOLD` until the
+  failed capture segment is separated and clean historical/OOS evidence exists.
+  A clean derived segment now passes raw QA, but remains underpowered with no
+  complete 15-minute outcomes.
+- Existing research routes and candidates remain immutable evidence but are
+  archived for this direction reset; do not tune or wire them into paper/live.
+- Live Trend configuration, paper ledgers, protection, and execution
+  authorization are unchanged.
+
 ## Current Spec
 
 Task class: strategy architecture, with live-safety documentation impact.

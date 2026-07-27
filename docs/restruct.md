@@ -54,6 +54,12 @@ Current reusable module layout:
   - `cross_sectional.py` evaluates portfolio-ranked strategies that cannot be represented by the per-coin engine
   - `independent_lab.py` is an isolated research harness with direct public-data fixtures, locked holdouts, and no paper/live adapter
   - `overlapping_momentum.py` exposes the approved shadow candidate through the typed experiment adapter
+- `src/trading_strategy/backtest/order_absorption.py`
+  - research-only normalization and append-only record helpers for the
+    `order_absorption_v1` data contract
+- `src/trading_strategy/backtest/persistent_order_execution.py`
+  - research-only normalization and append-only record helpers for the
+    `persistent_order_execution_v1` data contract
 - `src/trading_strategy/experiments/`
   - typed experiment specs, JSON manifest validation, result and promotion contracts
   - adapters translate one validated spec into backtest or approval-gated paper execution
@@ -84,6 +90,11 @@ Current reusable module layout:
 - Experiment orchestration belongs in `experiments/`; strategy-specific parameters belong beside strategy definitions.
 - Strategies with the `cross_sectional` capability are routed by the backtest adapter to a portfolio evaluator; they are not silently approximated as independent per-coin signals.
 - `market_context.py` is a research-only, causal classifier used by the backtest trend wrapper; it must not alter live behavior without a separate review.
+- `order_absorption_v1` is a separate data-capture and event-study contract. It
+  must not consume legacy paper/live ledgers or feed the live engine directly.
+- `persistent_order_execution_v1` is a separate trade-flow capture and
+  event-study contract. It must not consume `order_absorption_v1`, legacy
+  paper/live ledgers, or feed the live engine directly.
 
 ## Cleanup Performed
 

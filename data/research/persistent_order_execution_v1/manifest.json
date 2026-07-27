@@ -1,0 +1,41 @@
+{
+  "capture_mode": "bounded_rest_polling",
+  "capture_runs": 1,
+  "captured_at_ms": 1785074639308,
+  "captured_cycles": 89,
+  "captured_cycles_total": 784,
+  "coins": [
+    "BNB",
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "derived_files": [
+    "flow_buckets.jsonl",
+    "event_ledger.jsonl",
+    "qa_report.json",
+    "event_study_report.json",
+    "research_log.jsonl"
+  ],
+  "duration_seconds": 900.0,
+  "identity_claims": false,
+  "interval_seconds": 10.0,
+  "market_type": "perpetual",
+  "notes": [
+    "REST recentTrades is a polling sample, not a complete historical tape.",
+    "Exchange side is preserved as raw metadata; CVD and aggressor mapping require a separate frozen transform.",
+    "This directory is isolated from order_absorption_v1, legacy data, paper, and live ledgers."
+  ],
+  "orders_enabled": false,
+  "raw_files": [
+    "trades.jsonl",
+    "mid_snapshots.jsonl"
+  ],
+  "repaired_duplicate_trade_records": 0,
+  "research_id": "persistent_order_execution_v1",
+  "schema_version": 1,
+  "source": "Hyperliquid public info endpoint",
+  "status": "raw_capture_complete",
+  "timezone": "UTC",
+  "venue": "hyperliquid"
+}

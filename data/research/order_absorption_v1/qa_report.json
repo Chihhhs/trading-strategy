@@ -1,0 +1,65 @@
+{
+  "checks": {
+    "l2_books_valid": true,
+    "manifest_contract": true,
+    "no_malformed_jsonl": true,
+    "orders_disabled": true,
+    "record_contract": true,
+    "timestamps_non_negative": true,
+    "trade_ids_unique": true
+  },
+  "counts": {
+    "collector_cycles": 4,
+    "event_rows": 0,
+    "l2_snapshots": 4,
+    "malformed_lines": 0,
+    "successful_cycles": 4,
+    "trades": 40
+  },
+  "coverage": {
+    "expected_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "l2_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "missing_l2_coins": [],
+    "missing_trade_coins": [],
+    "trade_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ]
+  },
+  "decision": "NEXT",
+  "l2_quality": {
+    "crossed_books": 0,
+    "invalid_book_rows": 0,
+    "invalid_level_rows": 0
+  },
+  "limitations": [
+    "The bounded REST sample is not a complete historical trade or L2 tape.",
+    "No event outcomes are valid until aggressor-side mapping and fixed horizons are frozen.",
+    "NEXT is a data-readiness decision, not evidence of predictive alpha or promotion readiness."
+  ],
+  "qa_status": "PASS_RAW_UNDERPOWERED",
+  "record_type": "raw_data_qa_report",
+  "research_id": "order_absorption_v1",
+  "schema_version": 1,
+  "timestamp_quality": {
+    "max_lag_ms": 525,
+    "min_lag_ms": 159,
+    "negative_lag_rows": 0,
+    "rows_with_lag": 4
+  },
+  "trade_quality": {
+    "duplicate_trade_ids": 0
+  }
+}

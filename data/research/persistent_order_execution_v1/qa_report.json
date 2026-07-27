@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "collector_errors_absent": false,
+    "manifest_contract": true,
+    "no_malformed_jsonl": true,
+    "orders_disabled": true,
+    "record_contract": true,
+    "trade_ids_unique": true,
+    "trade_values_valid": true
+  },
+  "counts": {
+    "collector_cycles": 784,
+    "collector_error_rows": 336,
+    "event_rows": 33,
+    "l2_successful_cycles": 444,
+    "malformed_lines": 0,
+    "mid_snapshots": 444,
+    "successful_cycles": 784,
+    "trades": 2926
+  },
+  "coverage": {
+    "expected_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "trade_coins": [
+      "BNB",
+      "BTC",
+      "ETH",
+      "SOL"
+    ]
+  },
+  "decision": "HOLD",
+  "limitations": [
+    "The bounded REST sample is not a complete historical trade tape.",
+    "CVD and event outcomes are not valid until side mapping and fixed buckets are frozen.",
+    "NEXT is a data-readiness decision, not evidence of predictive alpha or promotion readiness."
+  ],
+  "qa_status": "FAIL_RAW_QA",
+  "record_type": "raw_data_qa_report",
+  "research_id": "persistent_order_execution_v1",
+  "schema_version": 1,
+  "trade_quality": {
+    "duplicate_trade_ids": 0,
+    "invalid_value_rows": 0
+  }
+}
