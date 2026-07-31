@@ -1,0 +1,66 @@
+{
+  "export_date": "2026-07-31",
+  "purpose": "LLM analysis inventory of attempted trading strategies and research hypotheses",
+  "safety": {
+    "is_trading_authorization": false,
+    "default_execution_authorized": false,
+    "promotion_path": ["research", "cost_adjusted_backtest", "gate", "bounded_paper", "explicit_live_review"],
+    "standard_cost": {"fee_bps": 4.5, "slippage_bps": 2.0, "approx_directional_round_trip_bps": 13}
+  },
+  "current_state": {
+    "live_baseline": "trend",
+    "live_baseline_status": "operational baseline, canonical live-like research gate not passed",
+    "strongest_isolated_research_candidate": "cross_sectional_momentum 4h",
+    "strongest_candidate_boundary": "isolated paper shadow only; no live wiring",
+    "active_new_alpha_direction": ["order_absorption_v1", "persistent_order_execution_v1"],
+    "active_new_alpha_status": "incomplete research"
+  },
+  "implemented_strategies": [
+    {"name":"trend","timeframe":"1d","shape":"long/short time-series","status":"operational_baseline_not_promoted"},
+    {"name":"intraday_momentum","timeframe":"15m","shape":"short-horizon fixed TP/SL","status":"rejected_negative_control"},
+    {"name":"cross_sectional_strength","timeframe":"1d","shape":"long-only cross-sectional","status":"rejected"},
+    {"name":"cross_sectional_momentum","timeframe":"4h","shape":"market-neutral cross-sectional portfolio","status":"paper_shadow_only"},
+    {"name":"trend_pullback_reclaim","timeframe":"4h","shape":"long-only pullback state entry","status":"research_paper_bound"},
+    {"name":"trend_pullback_fib","timeframe":"4h","shape":"long-only Fibonacci retest","status":"unseen_universe_failure"},
+    {"name":"short_breakdown","timeframe":"4h","shape":"short-only breakdown state entry","status":"research_paper_bound"},
+    {"name":"neutral_exhaustion_reclaim","timeframe":"4h","shape":"long-only exhaustion reclaim","status":"research_paper_bound"},
+    {"name":"legacy_unified","timeframe":"1d","shape":"legacy fixed TP/SL negative control","status":"compatibility_negative_control"}
+  ],
+  "route_groups": [
+    {"routes":"0-4","families":["cross-sectional portfolio","long-cycle time-series momentum","1h breakout","1h mean reversion","1h volatility-scaled momentum"],"status":"historical_research"},
+    {"routes":"5-13","families":["multi-hour momentum","trend extension","regime gating","funding fade","BTC-relative","funding-gated","asymmetric momentum"],"status":"no_general_promotion"},
+    {"routes":"14-23","families":["state-only momentum","hysteresis","volume confirmation","channel state","moving-average state","pullback reclaim","short breakdown","volatility breakout","neutral exhaustion reclaim"],"status":"mixed_local_results_research_only"},
+    {"routes":"24-29","families":["daily regime-ranked","4h volatility strength","cross-venue replay","breadth state","4h/1h cross-sectional grids"],"status":"historical_search_evidence"},
+    {"routes":"30-31","families":["single-position stateful selector","volume/volatility state confirmation"],"status":"validated_paper_baselines_execution_authorized_false"},
+    {"routes":"32-36","families":["dispersion state","path efficiency","multi-horizon agreement","causal volume/volatility classification","BTC residual/excess momentum"],"status":"research_only_or_rejected"},
+    {"routes":"37","families":["low-capital snowball"],"status":"matched_comparison_and_new_forward_boundary_required"},
+    {"routes":"38-40","families":["leader persistence","switch margin","longer trend confirmation"],"status":"forward_ledgers_research_only"},
+    {"routes":"41-44","families":["momentum floor","volatility-normalized ranking","re-entry cooldown","entry-quality follow-ups"],"status":"inspected_holdout_only_new_oos_required"}
+  ],
+  "research_families": [
+    {"name":"trend_filters_and_exits","status":"no_promotion","key_failure":"insufficient_sample, concentration, or failure to beat canonical live-like baseline"},
+    {"name":"intraday_momentum_and_vwap","status":"intraday_momentum_rejected_vwap_research_only","key_failure":"negative/weak after-cost edge and instability across windows"},
+    {"name":"sr_flip_fib_retest","status":"research_only","key_failure":"negative or concentrated OOS relationship"},
+    {"name":"clean_room_cross_sectional_strength","status":"rejected","key_failure":"negative after-cost performance despite breadth gate"},
+    {"name":"cross_sectional_momentum_4h","status":"paper_shadow_only","key_evidence":"locked exchange-constrained holdout +16.32% net and 7.43% max DD at 1000 USDC"},
+    {"name":"funding_basis_oi","status":"monitoring_research_only","key_failure":"cost sensitivity, regime dependence, proxy limitations"},
+    {"name":"order_absorption_v1","status":"active_incomplete_research","key_failure":"event thresholds and replay evidence not frozen"},
+    {"name":"persistent_order_execution_v1","status":"HOLD","key_failure":"clean segment has 12 events and no 15m outcomes; capture QA issue"},
+    {"name":"non_crypto_hyperliquid_news","status":"research_design_only","key_failure":"no validated event study or execution connection"}
+  ],
+  "key_artifacts": [
+    "docs/strategy_attempts_llm.md",
+    ".agents/current_decisions.md",
+    "docs/research_manual/14_cross_sectional_momentum_shadow_2026-07-17.md",
+    "docs/research_manual/15_low_capital_route_log_2026-07-18.md",
+    "docs/research_manual/21_persistent_order_execution_v1.md",
+    "data/research_artifacts/cross_sectional_momentum_fixed_unit_replay.json"
+  ],
+  "llm_questions": [
+    "Which families survive after-cost temporal OOS and unseen-universe checks?",
+    "Which winners are concentrated in one coin, regime, fixture, or holdout?",
+    "What common failure mode explains Trend, short-cycle, and Route 30-44 results?",
+    "Can the strongest candidates be rerun under one identical contract?",
+    "What evidence is missing before microstructure hypotheses can be judged as alpha?"
+  ]
+}
