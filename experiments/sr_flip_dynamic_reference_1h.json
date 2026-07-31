@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "sr-flip-dynamic-reference-1h-research-only",
+  "research_mode": "new_alpha_research",
+  "dataset": {
+    "id": "binance-usdm-1h-live38-240d",
+    "path": "data/historical_prices/binance_1h_240d_live_38coins.json",
+    "timeframe": "1h",
+    "venue": "binance_usdm",
+    "split": "chronological_60_20_20"
+  },
+  "setup": "sr_flip_retest",
+  "factor_ladder": ["baseline", "trend", "breakout_strength", "volatility", "breadth", "retest_quality"],
+  "parameters": {
+    "pivot_length": 3,
+    "atr_period": 14,
+    "breakout_buffer_atr": 0.1,
+    "level_tolerance_atr": 0.25,
+    "max_retest_bars": 12,
+    "stop_buffer_atr": 0.2,
+    "take_profit_rr": 2.0
+  },
+  "costs": {"fee_bps": 4.5, "slippage_bps": 2.0},
+  "sample_gate": {"minimum_oos_trades": 30, "maximum_single_symbol_pnl_share": 0.5},
+  "research_only": true,
+  "execution_authorized": false,
+  "target_environment": "research"
+}
