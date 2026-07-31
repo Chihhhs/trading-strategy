@@ -1,3 +1,4 @@
 backtesting==0.6.5
 hyperliquid-python-sdk==0.24.0
+websocket-client>=1.8.0
 python-dotenv

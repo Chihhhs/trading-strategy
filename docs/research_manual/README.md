@@ -42,6 +42,19 @@ For the current permission boundary, read [`../../.agents/current_decisions.md`]
 | [16_low_capital_snowball_route](16_low_capital_snowball_route_2026-07-22.md) | Route 37 capital-feasibility baseline | Requires matched-contract comparison before further sizing work |
 | [17_non_crypto_hyperliquid_news_strategy](17_non_crypto_hyperliquid_news_strategy_2026-07-24.md) | HIP-3 stock/oil news research line | Separate `new_alpha_research`; paper/research only |
 | [18_entry_quality_routes](18_entry_quality_routes_2026-07-24.md) | Entry-continuation routes 38-40 | Forward research-only; no exchange orders |
+| [22_route30_capital_formation](22_route30_capital_formation_2026-07-29.md) | Pre-leader capital-formation event study | Measurement-only; cross-venue proxy; no filter promotion |
+| [23_route30_preleader_prediction](23_route30_preleader_prediction_2026-07-29.md) | Single-factor future leader prediction | HOLD; no factor qualified for replay |
+| [24_route30_design_audit](24_route30_design_audit_2026-07-30.md) | Candidate, target, and proxy observability audit | Design diagnosis; current aggregate inputs cannot identify capital formation |
+| [25_route30_timing_study](25_route30_timing_study_2026-07-30.md) | Point-in-time microstructure timing design | HOLD; acquire complete tape before event study |
+| [26_route30_timing_study](26_route30_timing_study_2026-07-30.md) | Minimal full-universe leader timing study | Conclusion 3; current 4h/proxy data is insufficient |
+| [27_route30_microstructure_data_audit](27_route30_microstructure_data_audit_2026-07-30.md) | Phase 2 trades/OI/mark/index data readiness audit | E; formal timing study blocked by data contract |
+| [28_route30_phase2a_aggressor_side_mapping](28_route30_phase2a_aggressor_side_mapping_2026-07-30.md) | Raw side semantics and validation contract | PENDING_VALIDATION |
+| [29_route30_phase2a_operational_runbook](29_route30_phase2a_operational_runbook_2026-07-30.md) | Phase 2A collector operations and recovery | Research-only capture |
+| [30_route30_phase2a_coverage_audit](30_route30_phase2a_coverage_audit_2026-07-30.md) | Seven-day raw capture audit gate | E; collect before formal timing study |
+| [31_route30_phase2a_smoke_test](31_route30_phase2a_smoke_test_2026-07-30.md) | Real Hyperliquid WebSocket runtime smoke test | PASS; seven-day capture allowed, formal study closed |
+| [32_route30_phase2b_initial_coverage_audit](32_route30_phase2b_initial_coverage_audit_2026-07-30.md) | Initial seven-day point-in-time capture audit | E; collection in progress, formal study closed |
+| [33_route30_phase2b_capture_health](33_route30_phase2b_capture_health_2026-07-30.md) | Operational capture health monitoring | DEGRADED; collection continues, no research statistics |
+| [27_route30_microstructure_data_audit](27_route30_microstructure_data_audit_2026-07-30.md) | Phase 2 trades/OI/mark/index data readiness audit | E; formal timing study blocked by data contract |
 
 ## Status rules
 
