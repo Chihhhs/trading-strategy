@@ -1,4 +1,11 @@
+import os
+import sys
 import unittest
+
+ROOT = os.path.dirname(os.path.dirname(__file__))
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
 from backtest.analyze_sr_flip_fib_attribution import _depth_bucket, _summary
 from trading_strategy.backtest.sr_flip_fib import SRFlipFibConfig, detect_events, normalize_bars, true_range_atr

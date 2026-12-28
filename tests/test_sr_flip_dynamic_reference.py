@@ -1,4 +1,11 @@
+import os
+import sys
 import unittest
+
+ROOT = os.path.dirname(os.path.dirname(__file__))
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
 from backtest.sr_flip_dynamic_reference_study import _summary, run_study
 from trading_strategy.backtest.sr_flip_dynamic_reference import DynamicReferenceConfig, detect_events, normalize_bars, true_range_atr

@@ -1,7 +1,14 @@
 import json
+import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+
+ROOT = os.path.dirname(os.path.dirname(__file__))
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
 
 class OrderAbsorptionResearchTest(unittest.TestCase):

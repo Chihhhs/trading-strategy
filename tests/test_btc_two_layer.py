@@ -1,4 +1,11 @@
+import os
+import sys
 import unittest
+
+ROOT = os.path.dirname(os.path.dirname(__file__))
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
 from trading_strategy.backtest.btc_two_layer import aggregate_bars, build_regime_context, run_two_layer_study
 
