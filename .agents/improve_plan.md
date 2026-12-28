@@ -111,6 +111,22 @@ cap is the same two positions as live. Collector and observer have no position c
   live review. Paper applies the same +1R/+1.5R stop moves and
   `max_hold_days` exit as live.
 
+## Complete: Entry Signals Match The Backtest Window (2026-12-28)
+
+- Live and paper entries, and their BTC filter, use completed candles only.
+  They previously re-scored the forming daily bar every cycle.
+- Entry loads 150 completed bars (60 before) and requires at least 61. With 60,
+  the price-position and ROC-60 filters silently returned neutral values.
+- A completed-bar signal stays valid all day. Entry is skipped as
+  `price_beyond_stop` when price is already through the stop, and size never
+  exceeds the size computed at the signal close.
+- Paper signal-observation outcomes resolve on completed bars only. Earlier
+  observations were anchored on forming bars and are not comparable.
+- Scoring, stop placement, and exits are unchanged. Known remaining gap: live
+  can enter at any time during the day, while the backtest enters at the close.
+- This is a parity fix, not evidence of edge; the canonical baseline gate has
+  still not passed.
+
 ## Complete: Module Cleanup
 
 - Removed obsolete versioned and app compatibility wrappers.

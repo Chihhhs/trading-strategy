@@ -14,7 +14,7 @@ from .engine.protection import cancel_orphan_orders, ensure_position_protection
 from .engine.reporting import print_debug_account, print_report, verify_saved_orders
 from .engine.summary import build_history_metrics, build_run_summary, build_strategy_snapshot, strategy_fingerprint
 from .io import load_state, record_trade_event, save_state
-from .market import get_current_prices, get_klines, is_kline_window_fresh, load_coin_list
+from .market import completed_klines, get_current_prices, get_klines, is_kline_window_fresh, load_coin_list
 from .observations import advance_signal_observations, summarize_signal_observations
 
 
@@ -58,7 +58,8 @@ def advance_paper_signal_observations(state, coins):
         if coin in cache or coin not in symbols:
             continue
         cache[coin] = get_klines(symbols[coin], 60) or []
-    return advance_signal_observations(state, cache)
+    # Outcomes are anchored on completed bars and may only resolve on completed bars.
+    return advance_signal_observations(state, {coin: completed_klines(bars) for coin, bars in cache.items()})
 
 
 def load_paper_position_klines(state):

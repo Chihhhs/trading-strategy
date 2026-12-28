@@ -1,4 +1,4 @@
-from tests.live_test_support import check_entries, live, patch, unittest
+from tests.live_test_support import check_entries, completed_bars, live, patch, unittest
 
 
 class LiveEntriesTest(unittest.TestCase):
@@ -11,7 +11,7 @@ class LiveEntriesTest(unittest.TestCase):
             state = {"balance": 100.0, "positions": [], "history": []}
             bars = [
                 {"time": index, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 100.0}
-                for index in range(60)
+                for index in range(61)
             ]
             with patch("trading_strategy.live.engine.entries.get_klines", return_value=bars), patch(
                 "trading_strategy.live.engine.entries.get_current_prices", return_value={"BTC": 100.0}
@@ -42,7 +42,7 @@ class LiveEntriesTest(unittest.TestCase):
         live.config.set_mode("paper")
         live.config.STRATEGY["max_positions"] = 1
         coins = [{"name": "BTC", "symbol": "BTCUSDT"}, {"name": "ETH", "symbol": "ETHUSDT"}]
-        bars = [{"time": index, "open": 1, "high": 2, "low": 1, "close": 1.5} for index in range(60)]
+        bars = [{"time": index, "open": 1, "high": 2, "low": 1, "close": 1.5} for index in range(61)]
         try:
             mock_get_klines.return_value = bars
             state = {"balance": 100.0, "positions": [{"coin": "SOL"}], "history": []}
@@ -90,7 +90,7 @@ class LiveEntriesTest(unittest.TestCase):
             mock_get_current_prices.return_value = {"BTC": 100.0}
             mock_get_klines.return_value = [
                 {"time": index, "open": 1, "high": 2, "low": 1, "close": 1.5}
-                for index in range(60)
+                for index in range(61)
             ]
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal), patch(
@@ -131,7 +131,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"time": 1, "open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_get_derivatives_context.return_value = {"open_interest": 123.0}
             mock_evaluate_microstructure_guard.return_value = {"allowed": True, "reason": "microstructure_ok"}
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
@@ -160,7 +160,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {"balance": 100.0, "positions": [], "history": []}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=None):
                 summary = check_entries(state, [{"name": "BTC", "symbol": "BTCUSDT"}])
@@ -191,7 +191,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "bull"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {"balance": 100.0, "positions": [], "history": []}
             signal = {"direction": "short", "score": -4, "sl": 110.0, "tp": 90.0}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal):
@@ -248,7 +248,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {"balance": 100.0, "positions": [], "history": []}
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal), patch(
@@ -283,7 +283,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0, "ETH": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {
                 "balance": 100.0,
                 "history": [],
@@ -328,7 +328,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {
                 "balance": 100.0,
                 "positions": [
@@ -368,7 +368,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_evaluate_guard.return_value = {
                 "allowed": False,
                 "reason": "microstructure_spread_too_wide",
@@ -416,7 +416,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_evaluate_guard.return_value = {
                 "allowed": False,
                 "reason": "microstructure_spread_too_wide",
@@ -478,7 +478,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_get_derivatives_context.return_value = {
                 "funding_rate": 0.0001,
                 "basis_pct": 0.02,
@@ -521,7 +521,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {"balance": 100.0, "positions": [], "history": [], "managed_orders": []}
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal), patch(
@@ -549,7 +549,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {
                 "balance": 100.0,
                 "positions": [{"coin": "ETH", "entry": 100.0, "size": 5.0}],
@@ -590,7 +590,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             state = {"balance": 100.0, "positions": [], "history": []}
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal), patch(
@@ -621,7 +621,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_place_hl_order.return_value = {
                 "status": "error",
                 "normalized_status": "rejected",
@@ -674,7 +674,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_place_hl_order.return_value = {
                 "status": "ok",
                 "normalized_status": "filled",
@@ -726,7 +726,7 @@ class LiveEntriesTest(unittest.TestCase):
         try:
             mock_get_btc_direction.return_value = "neutral"
             mock_get_current_prices.return_value = {"BTC": 100.0}
-            mock_get_klines.return_value = [{"open": 1, "high": 2, "low": 1, "close": 1.5}] * 60
+            mock_get_klines.return_value = completed_bars()
             mock_place_hl_order.return_value = {
                 "status": "ok",
                 "normalized_status": "filled",

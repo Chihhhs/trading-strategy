@@ -7,7 +7,14 @@ from trading_strategy.strategies.base import signal_value
 from .. import config
 from ..decision import build_decision, observe_market_context
 from ..io import record_trade_event, save_state
-from ..market import get_btc_direction, get_current_prices, get_derivatives_context, get_klines
+from ..market import (
+    completed_klines,
+    current_bar_open_time,
+    get_btc_direction,
+    get_current_prices,
+    get_derivatives_context,
+    get_klines,
+)
 from ..observations import record_signal_observation
 from ..orders import (
     classify_order_rejection,
@@ -33,6 +40,29 @@ from .summary import (
     log_entry_skipped,
     observe_decision_summary,
 )
+
+
+# EMA50 and Wilder ADX depend on where the window starts; at 150 daily bars the
+# trend signal matches the full-history backtest.
+ENTRY_KLINE_BARS = 150
+
+
+def _get_entry_klines(symbol):
+    # One extra bar, because the newest one is normally still forming.
+    return completed_klines(get_klines(symbol, ENTRY_KLINE_BARS + 1))[-ENTRY_KLINE_BARS:]
+
+
+def _min_entry_bars():
+    """Below lookback + 1 bars the 60-bar entry filters silently turn neutral."""
+    return max(int(config.STRATEGY.get("trend_price_position_lookback") or 60), 60) + 1
+
+
+def _is_beyond_stop(sig, price):
+    """A completed-bar signal lives all day, so price may already be through its stop."""
+    sl = signal_value(sig, "sl")
+    if sl is None:
+        return False
+    return price <= sl if signal_value(sig, "direction") == "long" else price >= sl
 
 
 def _base_entry_context(state, sig, entry, target_tp, risk_pct, available_balance):
@@ -85,20 +115,23 @@ def _record_decision(summary, state, coin_name, btc_dir, *, allowed, action, rea
 
 
 def _refresh_paper_market_cache(state, coins):
+    """Load every paper coin's completed bars, also for signal observations."""
+    windows = {}
     if config.MODE != "paper":
-        return
+        return windows
     cache = state.setdefault("_data_cache", {})
     for coin in coins:
-        klines = get_klines(coin["symbol"], 60)
+        klines = _get_entry_klines(coin["symbol"])
         if klines:
-            cache[coin["name"]] = klines
+            windows[coin["name"]] = cache[coin["name"]] = klines
+    return windows
 
 
 def check_entries(state, coins):
     strategy = get_active_strategy()
     summary = build_run_summary()
     summary["coins_scanned"] = len(coins)
-    _refresh_paper_market_cache(state, coins)
+    entry_klines = _refresh_paper_market_cache(state, coins)
     if len(state["positions"]) >= config.STRATEGY["max_positions"]:
         bump_summary_blocker(summary, "max_positions_reached")
         record_trade_event(
@@ -149,13 +182,13 @@ def check_entries(state, coins):
             log_entry_skipped(state, name, btc_dir, "missing_price")
             continue
 
-        klines = state.get("_data_cache", {}).get(name) or get_klines(coin["symbol"], 60)
-        if not klines or len(klines) < 50:
+        # Never reuse _data_cache here: positions keep the forming bar in it.
+        klines = entry_klines.get(name) or _get_entry_klines(coin["symbol"])
+        if len(klines) < _min_entry_bars():
             bump_summary_blocker(summary, "insufficient_klines")
             log_entry_skipped(state, name, btc_dir, "insufficient_klines")
             continue
         summary["valid_klines"] += 1
-        state.setdefault("_data_cache", {})[name] = klines
 
         sig = generate_signal(klines, config.STRATEGY["min_score"])
         if not sig:
@@ -327,6 +360,24 @@ def check_entries(state, coins):
             continue
 
         entry = prices[name]
+        if _is_beyond_stop(sig, entry):
+            bump_summary_blocker(summary, "price_beyond_stop")
+            _record_decision(
+                summary, state, name, btc_dir, allowed=False, action="entry_skipped",
+                reasons=("price_beyond_stop",), signal=sig, market_context=market_context,
+            )
+            log_entry_skipped(
+                state,
+                name,
+                btc_dir,
+                "price_beyond_stop",
+                signal_direction=signal_value(sig, "direction"),
+                signal_score=signal_value(sig, "score"),
+                entry=entry,
+                sl=signal_value(sig, "sl"),
+                tp=target_tp,
+            )
+            continue
         atr = calc_atr(
             [d["high"] for d in klines],
             [d["low"] for d in klines],
@@ -353,12 +404,16 @@ def check_entries(state, coins):
             )
             log_entry_skipped(state, name, btc_dir, "reserved_margin_exhausted", **base_context)
             continue
-        size = calc_position_size(
-            available_balance,
-            entry,
-            signal_value(sig, "sl"),
-            config.STRATEGY["leverage"],
-            risk_pct,
+        # Price drifting toward the stop must not inflate size past the signal-close size.
+        size = min(
+            calc_position_size(
+                available_balance,
+                price,
+                signal_value(sig, "sl"),
+                config.STRATEGY["leverage"],
+                risk_pct,
+            )
+            for price in (entry, klines[-1]["close"])
         )
         preview = normalize_hl_order_params(name, size, entry)
         base_context["raw_size"] = size
@@ -541,7 +596,8 @@ def check_entries(state, coins):
             ),
         )
         if config.MODE == "paper":
-            position["entry_bar_time"] = klines[-1].get("time")
+            # Exits age positions from the bar the entry happened in, not the signal bar.
+            position["entry_bar_time"] = current_bar_open_time(klines)
         state["positions"].append(position)
         summary["positions_opened"] += 1
         _record_decision(

@@ -1,6 +1,7 @@
 import os
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -23,12 +24,30 @@ from trading_strategy.live.engine.reconcile import sync_state_with_exchange_posi
 TEST_TRADE_HISTORY_DIR = tempfile.mkdtemp(prefix="trading_strategy_test_events_")
 config.TRADE_HISTORY_DIR = TEST_TRADE_HISTORY_DIR
 
+DAY_MS = 24 * 60 * 60 * 1000
+
+
+def completed_bars(count=61, close=100.0, forming=None):
+    """Daily bars ending with yesterday's, plus today's unfinished one when given."""
+    today = int(time.time() * 1000) // DAY_MS * DAY_MS
+    bars = [
+        {
+            "time": today - (count - index) * DAY_MS,
+            "open": close, "high": close + 0.5, "low": close - 0.5, "close": close, "volume": 1.0,
+        }
+        for index in range(count)
+    ]
+    return bars + [{**bars[-1], "time": today, **forming}] if forming is not None else bars
+
+
 __all__ = [
+    "DAY_MS",
     "account",
     "cancel_orphan_orders",
     "check_entries",
     "choose_limit_price",
     "cli",
+    "completed_bars",
     "config",
     "ensure_position_protection",
     "helpers",

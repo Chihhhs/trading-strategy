@@ -180,6 +180,18 @@ def get_klines(symbol, limit=60, interval=None):
     return cached[-limit:] if cached else None
 
 
+def completed_klines(klines, interval=None):
+    """Drop the still-forming candle, and any bar whose close time is unknown."""
+    interval_ms = _interval_to_millis(interval or get_market_interval())
+    now = time.time() * 1000
+    return [bar for bar in klines or [] if bar.get("time") is not None and bar["time"] + interval_ms <= now]
+
+
+def current_bar_open_time(klines, interval=None):
+    """Open time of the candle that follows the last completed one."""
+    return klines[-1]["time"] + _interval_to_millis(interval or get_market_interval())
+
+
 def is_kline_window_fresh(klines, interval=None):
     """Reject replayed offline bars where a current window is required."""
     last_time = (klines[-1] or {}).get("time") if klines else None
@@ -422,4 +434,5 @@ def get_current_prices(coins):
 
 
 def get_btc_direction():
-    return get_btc_direction_from_klines(get_klines("BTCUSDT", 30))
+    """Entry-gating BTC regime, judged on completed candles like the backtest."""
+    return get_btc_direction_from_klines(completed_klines(get_klines("BTCUSDT", 30)))

@@ -73,6 +73,9 @@ Current reusable module layout:
   - paper market reads prefer Hyperliquid. If a coin lacks Hyperliquid price
     or K-lines, paper alone may use the Binance USDⓈ-M Futures fallback and
     tags that coin's cache with the actual source; live never does this.
+  - entry signals and the BTC filter use completed candles only. Entry loads 150
+    of them and skips a coin with fewer than 61, because the 60-bar entry
+    filters need 61. Position exits keep their own window with the current bar.
 - `src/trading_strategy/live/decision.py`
   - pure, reason-coded entry-decision records and Market Context annotations
   - observe-only: it must not gate orders, sizing, TP/SL, or protection
