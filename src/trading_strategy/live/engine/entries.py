@@ -540,6 +540,8 @@ def check_entries(state, coins):
                 open_positions=state.get("positions", []),
             ),
         )
+        if config.MODE == "paper":
+            position["entry_bar_time"] = klines[-1].get("time")
         state["positions"].append(position)
         summary["positions_opened"] += 1
         _record_decision(

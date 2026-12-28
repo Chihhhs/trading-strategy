@@ -108,6 +108,16 @@ To reduce the chance of missing exits during sharp short-term swings:
 - Exit logic should be automated and not depend on manual reaction time.
 - When volatility expands, prefer smaller position size with a wider volatility-based stop rather than keeping position size unchanged and tightening the stop excessively.
 
+## Strategy Exits By Runtime
+
+| Exit | Backtest | Paper | Live |
+|---|---|---|---|
+| Trend reversal, ATR trail, failure, derivatives crowding | yes | yes, on fresh K-lines | not wired; needs live review |
+| Staged stop (+1R / +1.5R) | yes | yes, simulated at cycle prices | yes, through the exchange stop |
+| `max_hold_days` | no | yes | yes |
+
+ATR trail and failure exits additionally require their config flags, which are off by default.
+
 ## Protection Health Rules
 
 - Missing protection orders should be treated as an actionable fault.

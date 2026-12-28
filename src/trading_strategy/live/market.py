@@ -180,6 +180,14 @@ def get_klines(symbol, limit=60, interval=None):
     return cached[-limit:] if cached else None
 
 
+def is_kline_window_fresh(klines, interval=None):
+    """Reject replayed offline bars where a current window is required."""
+    last_time = (klines[-1] or {}).get("time") if klines else None
+    if last_time is None:
+        return False
+    return time.time() * 1000 - last_time < 2 * _interval_to_millis(interval or get_market_interval())
+
+
 def _safe_float(value, default=None):
     try:
         return float(value)
@@ -212,7 +220,7 @@ def _normalize_funding_history(payload):
         funding = _safe_float((item or {}).get("fundingRate"))
         if funding is None:
             continue
-        history.append(funding)
+        history.append({"time": int((item or {}).get("fundingTime") or 0), "funding_rate": funding})
     return history
 
 
@@ -267,17 +275,24 @@ def get_derivatives_context(symbol, lookback=31, include_open_interest=False):
 def enrich_klines_with_derivatives_context(coin, klines, lookback=31):
     if not klines:
         return klines
-    context = get_derivatives_context(coin, lookback=lookback)
+    bar_ms = _interval_to_millis(get_market_interval())
+    # Funding settles at most hourly, so this covers every lookback bar.
+    settlements = lookback * max(bar_ms // (60 * 60 * 1000), 1)
+    context = get_derivatives_context(coin, lookback=settlements)
     funding_history = list((context or {}).get("funding_history") or [])
     if not funding_history and (context or {}).get("funding_rate") is None:
         return klines
 
+    # Average the settlements inside each bar, matching the backtest derivatives fixtures.
     enriched = [dict(bar) for bar in klines]
-    tail_count = min(len(enriched), len(funding_history))
-    if tail_count:
-        for bar, funding in zip(enriched[-tail_count:], funding_history[-tail_count:]):
-            bar["funding_rate"] = funding
-    if context.get("funding_rate") is not None:
+    for bar in enriched:
+        start = bar.get("time")
+        if start is None:
+            continue
+        rates = [row["funding_rate"] for row in funding_history if start <= row["time"] < start + bar_ms]
+        if rates:
+            bar["funding_rate"] = sum(rates) / len(rates)
+    if context.get("funding_rate") is not None and enriched[-1].get("funding_rate") is None:
         enriched[-1]["funding_rate"] = context["funding_rate"]
     if context.get("basis_pct") is not None:
         enriched[-1]["basis_pct"] = context["basis_pct"]

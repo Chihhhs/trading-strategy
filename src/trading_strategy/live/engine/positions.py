@@ -6,7 +6,7 @@ from trading_strategy.strategies import build_exit_policy
 from .. import config
 from ..io import record_trade_event
 from ..orders import close_hl_position
-from .helpers import evaluate_open_position, prepare_position_klines
+from .helpers import compute_trend_stop_target, evaluate_open_position, prepare_position_klines
 from .reconcile import sync_state_with_exchange_positions
 
 
@@ -131,6 +131,48 @@ def _evaluate_position_exit(pos, klines):
     return should_close, exit_reason, evaluation
 
 
+def _update_paper_bar_age(pos, klines):
+    """Count bars by timestamp; the fixed-length K-line window cannot show age."""
+    last_bar_time = klines[-1].get("time")
+    if last_bar_time is None:
+        return
+    if pos.get("entry_bar_time") is None:
+        pos["entry_bar_time"] = last_bar_time
+    entry_bar_time = pos["entry_bar_time"]
+    pos["bars_since_entry"] = sum(1 for bar in klines if bar["time"] > entry_bar_time)
+    pos["last_evaluated_bar"] = last_bar_time
+
+
+def _advance_paper_stop(pos, klines):
+    """Apply the staged/ATR stop that live applies by replacing the exchange stop."""
+    if build_exit_policy(position=pos).get("name") != "trend_sl_only":
+        return
+    target = compute_trend_stop_target(pos, klines) or {}
+    if not target.get("should_update"):
+        return
+    previous_sl = pos.get("sl")
+    pos["sl"] = target["sl"]
+    stage = (target.get("dynamic_target") or {}).get("stage")
+    if stage is not None:
+        pos["sl_stage"] = stage
+    record_trade_event(
+        "paper_sl_moved",
+        coin=pos["coin"],
+        source=target.get("source"),
+        previous_sl=previous_sl,
+        new_sl=pos["sl"],
+        sl_stage=pos.get("sl_stage"),
+    )
+
+
+def _paper_hold_expired(pos):
+    try:
+        age = datetime.now() - datetime.fromisoformat(pos["entry_time"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return age > timedelta(days=config.STRATEGY["max_hold_days"])
+
+
 def update_positions(state, prices, data_cache):
     if config.MODE == "live":
         if not state.get("_reconciled_at"):
@@ -205,7 +247,10 @@ def update_positions(state, prices, data_cache):
             else (pos["entry"] - current) * pos["size"]
         )
         klines = prepare_position_klines(pos, data_cache.get(pos["coin"]))
+        _advance_paper_stop(pos, klines)
+        hold_expired = _paper_hold_expired(pos)
         if klines:
+            _update_paper_bar_age(pos, klines)
             should_close, exit_reason, evaluation = _evaluate_position_exit(pos, klines)
             if should_close:
                 apply_closed_trade(
@@ -219,11 +264,11 @@ def update_positions(state, prices, data_cache):
                     },
                 )
                 continue
-            if evaluation.get("position_adjustment"):
+            if evaluation.get("position_adjustment") and not hold_expired:
                 _paper_reduce_position(state, pos, current, evaluation["position_adjustment"])
         tp_hit, sl_hit = _paper_exit_triggered(pos, current)
-        if tp_hit or sl_hit:
-            exit_reason = "TP" if tp_hit else "SL"
+        if tp_hit or sl_hit or hold_expired:
+            exit_reason = "TP" if tp_hit else "SL" if sl_hit else "TIME"
             apply_closed_trade(
                 state,
                 pos,
@@ -231,7 +276,7 @@ def update_positions(state, prices, data_cache):
                 exit_reason,
                 exit_context={
                     "close_status": "paper_closed",
-                    "close_reason_source": "price_rule",
+                    "close_reason_source": "price_rule" if tp_hit or sl_hit else "time_rule",
                 },
             )
         else:

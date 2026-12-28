@@ -14,7 +14,7 @@ from .engine.protection import cancel_orphan_orders, ensure_position_protection
 from .engine.reporting import print_debug_account, print_report, verify_saved_orders
 from .engine.summary import build_history_metrics, build_run_summary, build_strategy_snapshot, strategy_fingerprint
 from .io import load_state, record_trade_event, save_state
-from .market import get_current_prices, get_klines, load_coin_list
+from .market import get_current_prices, get_klines, is_kline_window_fresh, load_coin_list
 from .observations import advance_signal_observations, summarize_signal_observations
 
 
@@ -59,6 +59,24 @@ def advance_paper_signal_observations(state, coins):
             continue
         cache[coin] = get_klines(symbols[coin], 60) or []
     return advance_signal_observations(state, cache)
+
+
+def load_paper_position_klines(state):
+    """Give paper positions the bars their strategy exits need.
+
+    Paper only: live strategy exits stay unwired until an explicit live review.
+    """
+    cache = state.setdefault("_data_cache", {})
+    if config.MODE != "paper":
+        return cache
+    for pos in state.get("positions", []):
+        coin = pos["coin"]
+        klines = get_klines(f"{coin}USDT", 60)
+        if is_kline_window_fresh(klines):
+            cache[coin] = klines
+        else:
+            record_trade_event("paper_exit_klines_unavailable", coin=coin)
+    return cache
 
 
 def build_protection_blockers(protection_summary):
@@ -193,7 +211,7 @@ def run_once():
         print(f'  perp account value: {state.get("_perp_account_value")}')
         print(f'  spot account value: {state.get("_spot_account_value")}')
 
-        update_positions(state, prices, state.get("_data_cache", {}))
+        update_positions(state, prices, load_paper_position_klines(state))
 
         today = datetime.now().strftime("%Y-%m-%d")
         today_pnl = sum(

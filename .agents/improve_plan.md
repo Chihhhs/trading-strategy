@@ -103,9 +103,13 @@ cap is the same two positions as live. Collector and observer have no position c
 - `close_pending` clears if the position is still open, reversed exchange
   positions are re-adopted, `orderStatus` is unwrapped, and entries use the
   exchange fill price and size.
-- Open decision: `run_once()` passes no K-lines to `update_positions()`, so
-  REVERSAL, ATR-trail, failure, and derivatives crowding exits run in
-  backtests but never in paper/live.
+- Paper positions now evaluate REVERSAL, ATR-trail, failure, and derivatives
+  crowding exits on fresh K-lines (subject to their config flags). Funding is
+  averaged per bar as in the backtest fixtures.
+- Open decision: live still passes no K-lines to `update_positions()`, so those
+  exits never run live. Enabling them needs paper evidence and an explicit
+  live review. Paper applies the same +1R/+1.5R stop moves and
+  `max_hold_days` exit as live.
 
 ## Complete: Module Cleanup
 
