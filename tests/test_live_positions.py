@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from tests.live_test_support import live, market, patch, unittest, update_positions
 
 
@@ -225,7 +227,7 @@ class LivePositionsTest(unittest.TestCase):
                         "direction": "long",
                         "entry": 90.0,
                         "size": 2.0,
-                        "entry_time": "2026-07-05T00:00:00",
+                        "entry_time": datetime.now().isoformat(),
                         "signal_reason": "TREND_BUY",
                         "exit_policy": {"name": "trend_sl_only", "requires_tp": False, "requires_sl": True},
                     }

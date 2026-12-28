@@ -1,6 +1,6 @@
 # Project Detail For Agents
 
-Last updated: 2026-07-16
+Last updated: 2026-12-28
 
 This file is the concise current map for agents working in this repository. For current decisions, read `.agents/current_decisions.md` first. For historical evidence, use `docs/research_manual/`.
 
@@ -76,6 +76,8 @@ Live safety invariants:
 - Missing, unknown, or ambiguous protection blocks new entry.
 - Repair or replace failures must be visible in event logs.
 - Protection state must be summarized per run.
+- A failed exchange read aborts the cycle; it never means "no positions" or "no orders".
+- Paper/live closed trades must carry `exit_time`; risk limits and cooldowns depend on it.
 
 Primary live files:
 

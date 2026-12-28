@@ -382,6 +382,7 @@ def check_entries(state, coins):
             continue
 
         order_meta, protection_meta = None, {"tp_order": None, "sl_order": None}
+        filled_size, protection_failed = None, False
         if config.MODE == "live":
             summary["orders_attempted"] += 1
             _record_decision(
@@ -456,15 +457,17 @@ def check_entries(state, coins):
                     **order_context,
                 )
                 continue
-            entry = order_meta.get("resolved_price", entry)
+            entry = order_meta.get("filled_price") or order_meta.get("resolved_price", entry)
+            filled_size = order_meta.get("filled_size") or order_meta.get("size")
             position_stub = {
                 "coin": name,
                 "direction": signal_value(sig, "direction"),
-                "size": order_meta.get("size"),
+                "size": filled_size,
                 "exit_policy": exit_policy,
             }
             protection_meta = submit_position_protection(position_stub, target_tp, signal_value(sig, "sl"))
-            if not protection_meta.get("ok"):
+            protection_failed = not protection_meta.get("ok")
+            if protection_failed:
                 failure_reason = "tpsl_submit_failed" if exit_policy.get("requires_tp") else "sl_submit_failed"
                 bump_summary_blocker(summary, failure_reason)
                 _record_decision(
@@ -492,7 +495,6 @@ def check_entries(state, coins):
                     **base_context,
                     **protection_context,
                 )
-                continue
 
         position = {
             "coin": name,
@@ -500,7 +502,7 @@ def check_entries(state, coins):
             "entry": entry,
             "tp": target_tp,
             "sl": signal_value(sig, "sl"),
-            "size": preview["size"] if config.MODE == "live" else round(size, 6),
+            "size": filled_size or preview["size"] if config.MODE == "live" else round(size, 6),
             "current_price": entry,
             "pnl_pnl": 0,
             "entry_time": datetime.now().isoformat(),
@@ -515,14 +517,17 @@ def check_entries(state, coins):
             "strategy_name": strategy.name,
             "entry_oid": ((order_meta or {}).get("order_summary") or {}).get("oid"),
             "entry_status": (order_meta or {}).get("normalized_status"),
-            "entry_filled_size": (order_meta or {}).get("size"),
+            "entry_filled_size": filled_size,
             "order_oid": ((order_meta or {}).get("order_summary") or {}).get("oid"),
             "order_status": ((order_meta or {}).get("order_summary") or {}).get("order_status"),
             "tp_order": protection_meta.get("tp_order"),
             "sl_order": protection_meta.get("sl_order"),
             "exchange_position_state": None,
             "position_source": "local_state",
-            "protection_status": "protected" if config.MODE == "live" else None,
+            "protection_status": (
+                None if config.MODE != "live" else "repair_failed" if protection_failed else "protected"
+            ),
+            "protection_failure_reason": protection_meta.get("message") if protection_failed else None,
         }
         position = strategy.initialize_position(
             position,
@@ -559,5 +564,10 @@ def check_entries(state, coins):
             f'order_status={((order_meta or {}).get("order_summary") or {}).get("order_status", "paper")} | '
             f'verify={((order_meta or {}).get("verified_summary") or {}).get("verify_status", "n/a")}'
         )
+        if protection_failed:
+            # The fill is real, so track it with its strategy metadata for repair next
+            # cycle, and never add exposure while a position is unprotected.
+            print(f"  {name} is unprotected; skipping further entries")
+            break
 
     return finalize_run_summary(summary)

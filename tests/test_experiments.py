@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -594,7 +595,7 @@ class ExperimentSpecTest(unittest.TestCase):
             "tp": None,
             "sl": 90.0,
             "size": 2.0,
-            "entry_time": "2026-07-13T00:00:00",
+            "entry_time": datetime.now().isoformat(),
         }
         state = {
             "balance": 1000.0,

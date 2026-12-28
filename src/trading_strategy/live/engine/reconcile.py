@@ -30,12 +30,16 @@ def extract_live_position_map(perp_state):
     return positions
 
 
+def _exchange_direction(position_state):
+    return "long" if _safe_float(position_state.get("szi")) >= 0 else "short"
+
+
 def build_position_from_exchange(coin, position_state, existing=None):
     existing = dict(existing or {})
     exit_policy = build_exit_policy(position=existing)
     size = abs(_safe_float(position_state.get("szi")))
     previous_size = _safe_float(existing.get("size"), default=None)
-    direction = "long" if _safe_float(position_state.get("szi")) >= 0 else "short"
+    direction = _exchange_direction(position_state)
     entry = _safe_float(position_state.get("entryPx"))
     adopted_at = datetime.now().isoformat()
     default_protection_status = "missing_tpsl" if exit_policy.get("requires_tp") else "missing_sl"
@@ -66,6 +70,17 @@ def build_position_from_exchange(coin, position_state, existing=None):
             "positionValue": position_state.get("positionValue"),
         },
     }
+    if existing.get("close_pending"):
+        # Closes are IOC, so a position that is still open was not (fully) closed. Drop the
+        # pending marker so exits are evaluated and retried.
+        for key in (
+            "close_pending",
+            "pending_exit_reason",
+            "close_submitted_at",
+            "close_order_summary",
+            "close_verify_summary",
+        ):
+            position.pop(key, None)
     if existing.get("reduce_pending") and previous_size is not None and size < previous_size:
         position.pop("reduce_pending", None)
         position.pop("pending_reduce_reason", None)
@@ -82,7 +97,7 @@ def normalize_managed_order(order, *, order_role, adopted_at=None, status="open"
         "oid": order.get("oid"),
         "coin": order.get("coin"),
         "reduce_only": bool(order.get("reduceOnly")),
-        "tpsl": str(order.get("tpsl") or "").lower() or None,
+        "tpsl": _order_tpsl_kind(order),
         "side": order.get("side"),
         "size": _safe_float(order.get("sz") or order.get("size") or order.get("origSz")),
         "trigger_px": _safe_float(order.get("triggerPx") or order.get("trigger_px")),
@@ -106,7 +121,21 @@ def _protection_order_oid(pos, tpsl_kind):
 
 
 def _extract_order_trigger_px(order):
-    return _safe_float((order or {}).get("trigger_px") or (order or {}).get("triggerPx"), default=None)
+    # Hyperliquid reports triggerPx "0.0" for ordinary (non-trigger) orders.
+    return _safe_float((order or {}).get("trigger_px") or (order or {}).get("triggerPx"), default=None) or None
+
+
+def _order_tpsl_kind(order):
+    """Resolve "sl"/"tp" from tpsl, or from the orderType used by frontendOpenOrders."""
+    kind = str((order or {}).get("tpsl") or "").lower()
+    if kind:
+        return kind
+    order_type = str((order or {}).get("orderType") or "").lower()
+    if order_type.startswith("stop"):
+        return "sl"
+    if order_type.startswith("take profit"):
+        return "tp"
+    return None
 
 
 def _order_trigger_matches(order, candidate_order, fallback_target=None):
@@ -152,7 +181,7 @@ def _infer_reduce_only_protection_role(order, positions_by_coin):
 def classify_exchange_order(order, positions_by_coin, pending_positions_by_oid):
     coin = str(order.get("coin") or "")
     reduce_only = bool(order.get("reduceOnly"))
-    tpsl = str(order.get("tpsl") or "").lower()
+    tpsl = _order_tpsl_kind(order)
     if reduce_only and tpsl == "sl":
         pos = positions_by_coin.get(coin)
         return ("protection_sl", pos, pos is None)
@@ -162,6 +191,9 @@ def classify_exchange_order(order, positions_by_coin, pending_positions_by_oid):
     inferred_role, inferred_pos, inferred_orphan = _infer_reduce_only_protection_role(order, positions_by_coin)
     if inferred_role is not None:
         return (inferred_role, inferred_pos, inferred_orphan)
+    if inferred_orphan:
+        # Reduce-only order on an open position that we cannot identify: never auto-cancel it.
+        return ("protection_unknown", None, False)
     oid = order.get("oid")
     if oid is not None and pending_positions_by_oid.get(int(oid)):
         return ("entry_pending", pending_positions_by_oid[int(oid)], False)
@@ -174,10 +206,6 @@ def _is_pending_entry_order(pos, open_orders):
         return False
     order = open_orders.get(int(entry_oid))
     return bool(order) and not order.get("reduceOnly")
-
-
-def match_existing_protection_order(pos, open_orders, tpsl_kind):
-    return (match_existing_protection_order_with_meta(pos, open_orders, tpsl_kind) or {}).get("order")
 
 
 def match_existing_protection_order_with_meta(pos, open_orders, tpsl_kind):
@@ -198,9 +226,11 @@ def match_existing_protection_order_with_meta(pos, open_orders, tpsl_kind):
             continue
         if not order.get("reduceOnly"):
             continue
-        order_tpsl = str(order.get("tpsl") or "").lower()
+        order_tpsl = _order_tpsl_kind(order)
         if order_tpsl == tpsl_kind:
             candidates.append((order, "tpsl", "exact"))
+            continue
+        if order_tpsl is not None:
             continue
         fallback_target = pos.get(tpsl_kind)
         if _order_trigger_matches(order, local_order, fallback_target):
@@ -225,6 +255,10 @@ def reconcile_exchange_state(state, perp_state=None, frontend_open_orders=None):
     frontend_open_orders = (
         frontend_open_orders if frontend_open_orders is not None else get_hl_frontend_open_orders()
     )
+    if perp_state is None or frontend_open_orders is None:
+        # A failed read is not "no positions" / "no orders": continuing would book every
+        # position as closed or submit duplicate protection orders.
+        raise RuntimeError("Unable to read Hyperliquid positions/open orders; skipping this cycle")
     live_positions = extract_live_position_map(perp_state)
     open_orders = extract_open_order_map(frontend_open_orders)
     original_positions = list(state.get("positions", []))
@@ -232,7 +266,20 @@ def reconcile_exchange_state(state, perp_state=None, frontend_open_orders=None):
     adopted_positions = []
     synced_positions = []
     for coin, position_state in live_positions.items():
-        existing = original_by_coin.pop(coin, None)
+        existing = original_by_coin.get(coin)
+        if existing is not None and existing.get("direction") not in (None, _exchange_direction(position_state)):
+            # The tracked position was closed and reversed on the exchange; leave the old
+            # one to be reconciled as stale and adopt the new one.
+            existing = None
+        else:
+            original_by_coin.pop(coin, None)
+        if existing is not None and existing.get("close_pending"):
+            record_trade_event(
+                "position_close_incomplete",
+                coin=coin,
+                exit_reason=existing.get("pending_exit_reason"),
+                remaining_size=abs(_safe_float(position_state.get("szi"))),
+            )
         synced = build_position_from_exchange(coin, position_state, existing)
         if existing is None:
             adopted_positions.append(coin)

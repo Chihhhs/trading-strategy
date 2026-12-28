@@ -83,6 +83,14 @@ def normalize_order_status(order_summary, verified_summary=None):
     return raw_status or "unknown"
 
 
+def _positive_float(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
 def summarize_single_order_status(item):
     summary = {
         "order_status": "unknown",
@@ -99,6 +107,9 @@ def summarize_single_order_status(item):
             summary["order_status"] = key
             summary[key] = True
             summary["oid"] = item[key].get("oid")
+            if key == "filled":
+                summary["avg_price"] = _positive_float(item[key].get("avgPx"))
+                summary["filled_size"] = _positive_float(item[key].get("totalSz"))
             summary["message"] = json.dumps(item[key], ensure_ascii=False)
             return summary
     if "error" in item:
@@ -151,10 +162,6 @@ def summarize_hl_cancel_result(result):
                 summary["cancel_status"] = "error"
                 summary["message"] = str(first.get("error"))
                 return summary
-            if "success" in first or "resting" in first:
-                summary["cancel_status"] = "canceled"
-                summary["message"] = json.dumps(first, ensure_ascii=False)
-                return summary
             if first:
                 summary["cancel_status"] = "canceled"
                 summary["message"] = json.dumps(first, ensure_ascii=False)
@@ -187,6 +194,9 @@ def classify_verified_order(result):
     if result.get("error"):
         return {"verify_status": "error", "message": str(result["error"])}
     status = str(result.get("status") or "")
+    if status == "order" and isinstance(result.get("order"), dict):
+        # orderStatus wraps the real state: {"status": "order", "order": {"order": ..., "status": "filled"}}
+        status = str(result["order"].get("status") or "")
     lowered = status.lower()
     if "filled" in lowered:
         return {"verify_status": "filled", "message": status}
@@ -417,6 +427,8 @@ def place_hl_order(coin, side, size, price=None, order_type="ioc"):
         "order_type": order_type,
         "size": normalized["size"],
         "size_decimals": normalized["size_decimals"],
+        "filled_price": order_summary.get("avg_price"),
+        "filled_size": order_summary.get("filled_size"),
         "order_summary": order_summary,
         "verified_summary": verified_summary,
         "normalized_status": normalized_status,

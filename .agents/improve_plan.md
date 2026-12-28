@@ -88,6 +88,25 @@ directory, never to `data/trade_history`.
 Only the fixed-38 paper execution profile can create simulated positions; its
 cap is the same two positions as live. Collector and observer have no position capacity.
 
+## Complete: Live Safety Fixes And Cleanup (2026-12-28)
+
+- Paper/live closed trades record `exit_time` again. It had been empty since
+  `565a5fc`, which disabled the daily-loss limits, loss-streak breaker, and
+  coin cooldown. `max_consecutive_losses` now counts a streak, not all losses
+  in seven days.
+- A failed positions/open-orders read aborts the cycle instead of being read
+  as "no positions" or "no protection".
+- Order roles use Hyperliquid `orderType`; unidentified reduce-only orders on
+  an open position are `protection_unknown` and are never auto-canceled.
+- A filled entry whose protection fails is tracked as `repair_failed` and
+  stops further entries in that cycle.
+- `close_pending` clears if the position is still open, reversed exchange
+  positions are re-adopted, `orderStatus` is unwrapped, and entries use the
+  exchange fill price and size.
+- Open decision: `run_once()` passes no K-lines to `update_positions()`, so
+  REVERSAL, ATR-trail, failure, and derivatives crowding exits run in
+  backtests but never in paper/live.
+
 ## Complete: Module Cleanup
 
 - Removed obsolete versioned and app compatibility wrappers.

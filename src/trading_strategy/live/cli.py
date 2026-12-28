@@ -258,7 +258,9 @@ def run_once():
         entry_summary["protected_positions_count"] = sum(
             1 for position in positions if position.get("protection_status") == "protected"
         )
-        entry_summary["has_unprotected_positions"] = bool(entry_summary.get("unprotected_positions_count", 0))
+        entry_summary["has_unprotected_positions"] = bool(
+            entry_summary.get("unprotected_positions_count", 0)
+        ) or any(position.get("protection_status") == "repair_failed" for position in positions)
         entry_summary["max_positions"] = config.STRATEGY.get("max_positions")
         entry_summary["position_status_counts"] = build_position_status_counts(
             positions,
@@ -272,7 +274,7 @@ def run_once():
         entry_summary.update(
             {
                 "strategy_fingerprint": runtime_fingerprint,
-                "timeframe": strategy_snapshot.get("timeframe"),
+                "timeframe": config.STRATEGY.get("timeframe"),
                 "coin_universe": strategy_snapshot.get("coin_universe"),
                 "fee_bps_assumption": config.STRATEGY.get("fee_bps", 4.5),
                 "slippage_bps_assumption": config.STRATEGY.get("slippage_bps", 2.0),

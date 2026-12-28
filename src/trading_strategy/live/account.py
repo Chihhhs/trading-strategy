@@ -125,15 +125,16 @@ def get_hl_perp_user_state():
 
 
 def get_hl_frontend_open_orders():
+    """Return open orders, or None when the exchange could not be read."""
     address = get_hl_account_address()
     client = get_hl_info_client()
     if not address or client is None:
-        return []
+        return None
     try:
         result = client.frontend_open_orders(address)
-        return result if isinstance(result, list) else []
+        return result if isinstance(result, list) else None
     except Exception:
-        return []
+        return None
 
 
 def get_hl_balance():
@@ -169,7 +170,7 @@ def get_hl_balance():
         return result
     except Exception as exc:
         debug_api_log("hl_balance_sdk_error", {"error": str(exc)})
-        return api_post(f"{config.get_api_url()}/info", {"type": "clearinghouseState", "user": address})
+        return {"perp": api_post(f"{config.get_api_url()}/info", {"type": "clearinghouseState", "user": address})}
 
 
 def _safe_float(value):

@@ -27,7 +27,9 @@ def build_trade_record(pos, exit_price, exit_reason, *, exit_time=None, exit_con
     pnl = (exit_px - entry) * size if direction == "long" else (entry - exit_px) * size
 
     entry_time = (pos or {}).get("entry_time")
-    resolved_exit_time = exit_time or ""
+    # Simulations pass their bar time (or "" when unknown); paper/live closes default
+    # to now because the circuit breaker and coin cooldown depend on this field.
+    resolved_exit_time = datetime.now().isoformat() if exit_time is None else exit_time
     entry_dt = _parse_iso_datetime(entry_time)
     exit_dt = _parse_iso_datetime(resolved_exit_time)
     hold_minutes = None

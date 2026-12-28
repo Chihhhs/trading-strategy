@@ -687,11 +687,17 @@ class LiveEntriesTest(unittest.TestCase):
             mock_place_hl_sl_order.return_value = {"ok": False, "message": "sl rejected"}
             state = {"balance": 100.0, "positions": [], "history": []}
             signal = {"direction": "long", "score": 4, "sl": 95.0, "tp": 110.0, "reason": "TREND_BUY"}
+            mock_get_current_prices.return_value = {"BTC": 100.0, "ETH": 100.0}
             with patch("trading_strategy.live.engine.entries.generate_signal", return_value=signal):
-                summary = check_entries(state, [{"name": "BTC", "symbol": "BTCUSDT"}])
+                summary = check_entries(
+                    state, [{"name": "BTC", "symbol": "BTCUSDT"}, {"name": "ETH", "symbol": "ETHUSDT"}]
+                )
+            # The fill is tracked as unprotected and no further exposure is added.
             self.assertEqual(summary["orders_attempted"], 1)
-            self.assertEqual(summary["positions_opened"], 0)
-            self.assertEqual(state["positions"], [])
+            self.assertEqual(summary["positions_opened"], 1)
+            self.assertEqual([pos["coin"] for pos in state["positions"]], ["BTC"])
+            self.assertEqual(state["positions"][0]["protection_status"], "repair_failed")
+            self.assertEqual(state["positions"][0]["exit_policy"]["name"], "trend_sl_only")
             self.assertTrue(
                 any(call.args[0] == "sl_submit_failed" for call in mock_record_trade_event.call_args_list)
             )

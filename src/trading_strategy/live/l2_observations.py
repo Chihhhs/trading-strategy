@@ -49,7 +49,7 @@ def record_l2_observation(coin, *, signal_direction=None, guard=None, correlatio
     if key in _LAST_CAPTURE_BUCKET:
         return None
     _LAST_CAPTURE_BUCKET.add(key)
-    summary = book_summary or get_best_bid_ask(str(coin).upper(), base_url=config.get_api_url())
+    summary = book_summary or get_best_bid_ask(str(coin), base_url=config.get_api_url())
     record = {
         "schema_version": 1,
         "timestamp": now.isoformat(),

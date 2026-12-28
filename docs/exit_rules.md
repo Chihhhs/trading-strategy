@@ -114,6 +114,8 @@ To reduce the chance of missing exits during sharp short-term swings:
 - For `trend_sl_only`, missing `sl` means the position is under-protected.
 - For `fixed_tpsl`, missing either `tp` or `sl` means the position is under-protected.
 - The runtime should attempt to repair missing protection orders on the next cycle.
+- If the exchange cannot be read, the runtime must skip the cycle rather than assume orders are missing.
+- A reduce-only order that cannot be identified as `tp` or `sl` must not be counted as protection or canceled.
 
 ## Current Code Alignment
 

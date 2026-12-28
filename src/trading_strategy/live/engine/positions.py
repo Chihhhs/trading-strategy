@@ -64,6 +64,7 @@ def _paper_reduce_position(state, pos, current, adjustment):
         exit_context={
             "close_status": "paper_reduced",
             "close_reason_source": "strategy_adjustment",
+            "is_partial": True,
         },
     )
     pos["size"] = round(float(pos.get("size") or 0.0) - reduce_size, 12)
@@ -178,6 +179,12 @@ def update_positions(state, prices, data_cache):
                     )
                     still_open.append(pos)
                     continue
+                record_trade_event(
+                    "position_close_failed",
+                    coin=pos["coin"],
+                    exit_reason=exit_reason,
+                    message=result.get("message"),
+                )
             adjustment = evaluation.get("position_adjustment") if klines else None
             if adjustment and not pos.get("reduce_pending"):
                 _submit_live_reduce(pos, adjustment)

@@ -27,10 +27,11 @@ def check_circuit_breaker(state, circuit):
         return False, "daily_loss"
 
     recent_cutoff = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
-    recent = [
-        h for h in state.get("history", []) if h.get("exit_time", "") >= recent_cutoff
-    ]
-    cons = sum(1 for h in reversed(recent) if h.get("pnl", 0) < 0)
+    cons = 0
+    for h in reversed(state.get("history", [])):
+        if h.get("exit_time", "") < recent_cutoff or h.get("pnl", 0) >= 0:
+            break
+        cons += 1
     if cons >= circuit["max_consecutive_losses"]:
         return False, "consecutive_losses"
 
