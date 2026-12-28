@@ -9,7 +9,6 @@ import argparse
 from bisect import bisect_right
 import hashlib
 import json
-import math
 import random
 import statistics
 from collections import defaultdict

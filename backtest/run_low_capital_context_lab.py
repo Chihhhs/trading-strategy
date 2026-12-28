@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from statistics import median, pstdev
+from statistics import pstdev
 
 try:
     from backtest.run_low_capital_lab import _rounded_size

@@ -12,7 +12,7 @@ from pathlib import Path
 try:
     from backtest.leverage_unwind_event_study import BAR_MS, DAY_MS, run_event_study
 except ModuleNotFoundError:
-    from leverage_unwind_event_study import BAR_MS, DAY_MS, run_event_study
+    from leverage_unwind_event_study import DAY_MS
 
 
 BTC_TREND_LOOKBACK_BARS = 16  # 4h on 15m data

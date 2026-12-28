@@ -1,4 +1,5 @@
 import json
+import os
 import threading
 import urllib.request
 from datetime import datetime
@@ -54,8 +55,6 @@ def append_trade_record(record):
     try:
         with _IO_LOCK:
             path = config.get_trade_log_path()
-            import os
-
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "a", encoding="utf-8") as handle:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")

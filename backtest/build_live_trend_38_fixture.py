@@ -5,7 +5,6 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 import time
 import urllib.parse

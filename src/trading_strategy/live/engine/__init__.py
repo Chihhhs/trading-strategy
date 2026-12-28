@@ -2,7 +2,6 @@ from .entries import check_entries
 from .helpers import (
     _safe_float,
     calc_atr,
-    calc_ema,
     check_trend_reversal,
     compute_dynamic_sl_target,
     generate_signal,
@@ -25,7 +24,6 @@ __all__ = [
     "build_run_summary",
     "build_strategy_snapshot",
     "calc_atr",
-    "calc_ema",
     "cancel_orphan_orders",
     "check_entries",
     "check_trend_reversal",

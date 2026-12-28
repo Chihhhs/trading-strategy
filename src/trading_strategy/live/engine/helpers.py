@@ -1,6 +1,6 @@
-from trading_strategy.strategies import get_strategy, get_trend_structure_context
+from trading_strategy.strategies import get_strategy
 from trading_strategy.strategies.base import StrategyContext
-from trading_strategy.strategies.trend import calc_atr, calc_ema
+from trading_strategy.strategies.trend import calc_atr
 
 from .. import config
 from ..market import enrich_klines_with_derivatives_context, get_klines
@@ -143,19 +143,6 @@ def ensure_position_targets(pos, data_cache=None):
     return pos.get("tp"), sl
 
 
-def initialize_dynamic_sl_state(pos):
-    strategy = get_position_strategy(pos)
-    strategy.initialize_position(
-        pos,
-        None,
-        build_strategy_context(
-            pos.get("coin", ""),
-            [],
-            price=pos.get("current_price") or pos.get("entry"),
-        ),
-    )
-
-
 def compute_dynamic_sl_target(pos):
     strategy = get_position_strategy(pos)
     stop_target = strategy.resolve_stop_target(
@@ -184,13 +171,3 @@ def compute_trend_stop_target(pos, klines):
 def check_atr_trailing_exit(pos, klines):
     evaluation = evaluate_open_position(pos, klines)
     return evaluation.get("atr_trail_result") or {"triggered": False}
-
-
-def check_trend_failure_exit(pos, klines):
-    evaluation = evaluate_open_position(pos, klines)
-    return evaluation.get("failure_exit") or {
-        "triggered": False,
-        "bars_since_entry": 0,
-        "entry_breakout_level": None,
-        "current_ema20": None,
-    }

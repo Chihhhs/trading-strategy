@@ -103,6 +103,11 @@ Current reusable module layout:
 - Removed obsolete versioned backtest wrappers.
 - Restricted `sys.path.insert(...)` to runner entrypoints.
 
+- Removed the dead legacy paper loop from `paper.py`, unused indicators, the
+  unused `backtest/adapters.py`, and two duplicate copies of
+  `1000d_50coins.json`; `data/historical_prices/` holds the canonical one.
+- `live/market.py` has one parser each for Binance K-lines and tickers.
+
 ## Validation
 
 - Imported `trading_strategy.shared`, `trading_strategy.strategies`, `trading_strategy.positions`, `trading_strategy.live`, `trading_strategy.paper`, `trading_strategy.backtest`.

@@ -25,14 +25,12 @@ if str(PROJECT_ROOT) not in sys.path:
 from backtest.backtesting_py_live38 import (
     LIVE_UNIVERSE,
     MIN_ORDER_USD,
-    _frame,
     backtesting,
     run_coin,
     simulate_portfolio,
     summarize,
 )
 from backtest.backtesting_py_live38_4h import (
-    BARS_PER_FOLD,
     DEFAULT_FEE_BPS,
     DEFAULT_STRESS_FEE_BPS,
     EXTRA_STRESS_FEE_BPS,

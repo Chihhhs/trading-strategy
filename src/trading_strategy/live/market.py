@@ -102,11 +102,46 @@ def get_market_interval():
     return str(config.STRATEGY.get("timeframe") or "1d")
 
 
+def _binance_api_base():
+    """Paper uses USD-M futures; live keeps the spot endpoint."""
+    if config.MODE == "paper":
+        return f"{config.BINANCE_FUTURES_API}/fapi/v1"
+    return f"{config.BINANCE_API}/api/v3"
+
+
+def _fetch_binance_klines(symbol, interval, limit):
+    data = api_get(f"{_binance_api_base()}/klines?symbol={symbol}&interval={interval}&limit={limit}")
+    if not data or not isinstance(data, list):
+        return None
+    return [
+        {
+            "time": d[0],
+            "open": float(d[1]),
+            "high": float(d[2]),
+            "low": float(d[3]),
+            "close": float(d[4]),
+            "volume": float(d[5]),
+        }
+        for d in data
+    ]
+
+
+def _fetch_binance_ticker(symbol):
+    data = api_get(f"{_binance_api_base()}/ticker/24hr?symbol={symbol}")
+    if not data:
+        return None
+    return {
+        "price": float(data.get("lastPrice", 0)),
+        "change_pct": float(data.get("priceChangePercent", 0)),
+        "volume": float(data.get("quoteVolume", 0)),
+    }
+
+
 def get_klines(symbol, limit=60, interval=None):
     interval = interval or get_market_interval()
     data = None
     source = config.get_market_data_source()
-    if config.get_market_data_source() == "hyperliquid":
+    if source == "hyperliquid":
         coin = symbol.replace("USDT", "")
         end_time = int(time.time() * 1000)
         start_time = end_time - max(limit, 1) * _interval_to_millis(interval)
@@ -135,37 +170,9 @@ def get_klines(symbol, limit=60, interval=None):
             ]
         if not data and config.MODE == "paper":
             source = "binance"
-            url = f"{config.BINANCE_FUTURES_API}/fapi/v1/klines?symbol={symbol}&interval={interval}&limit={limit}"
-            data = api_get(url)
-            if data and isinstance(data, list):
-                data = [
-                    {
-                        "time": d[0],
-                        "open": float(d[1]),
-                        "high": float(d[2]),
-                        "low": float(d[3]),
-                        "close": float(d[4]),
-                        "volume": float(d[5]),
-                    }
-                    for d in data
-                ]
+            data = _fetch_binance_klines(symbol, interval, limit)
     else:
-        api_base = config.BINANCE_FUTURES_API if config.MODE == "paper" else config.BINANCE_API
-        endpoint = "/fapi/v1/klines" if config.MODE == "paper" else "/api/v3/klines"
-        url = f"{api_base}{endpoint}?symbol={symbol}&interval={interval}&limit={limit}"
-        data = api_get(url)
-        if data and isinstance(data, list):
-            data = [
-                {
-                    "time": d[0],
-                    "open": float(d[1]),
-                    "high": float(d[2]),
-                    "low": float(d[3]),
-                    "close": float(d[4]),
-                    "volume": float(d[5]),
-                }
-                for d in data
-            ]
+        data = _fetch_binance_klines(symbol, interval, limit)
     if data:
         _save_cached_klines(symbol, interval, data, source)
         return data
@@ -290,24 +297,7 @@ def get_ticker(symbol):
             }
         if config.MODE != "paper":
             return None
-        data = api_get(f"{config.BINANCE_FUTURES_API}/fapi/v1/ticker/24hr?symbol={symbol}")
-        if not data:
-            return None
-        return {
-            "price": float(data.get("lastPrice", 0)),
-            "change_pct": float(data.get("priceChangePercent", 0)),
-            "volume": float(data.get("quoteVolume", 0)),
-        }
-    api_base = config.BINANCE_FUTURES_API if config.MODE == "paper" else config.BINANCE_API
-    endpoint = "/fapi/v1/ticker/24hr" if config.MODE == "paper" else "/api/v3/ticker/24hr"
-    data = api_get(f"{api_base}{endpoint}?symbol={symbol}")
-    if data:
-        return {
-            "price": float(data.get("lastPrice", 0)),
-            "change_pct": float(data.get("priceChangePercent", 0)),
-            "volume": float(data.get("quoteVolume", 0)),
-        }
-    return None
+    return _fetch_binance_ticker(symbol)
 
 
 def _get_coin_cache_metadata():
@@ -403,9 +393,9 @@ def get_current_prices(coins):
                 for coin in coins:
                     if coin["name"] in prices:
                         continue
-                    data = api_get(f"{config.BINANCE_FUTURES_API}/fapi/v1/ticker/24hr?symbol={coin['symbol']}")
-                    if data:
-                        prices[coin["name"]] = float(data.get("lastPrice", 0))
+                    ticker = _fetch_binance_ticker(coin["symbol"])
+                    if ticker:
+                        prices[coin["name"]] = ticker["price"]
             return prices
     prices = {}
     for coin in coins:

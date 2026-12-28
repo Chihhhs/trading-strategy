@@ -1,5 +1,3 @@
-import json
-
 from . import config
 from .io import api_post, debug_api_log
 

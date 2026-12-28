@@ -1,13 +1,11 @@
-from datetime import datetime
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 
 from trading_strategy.strategies import build_exit_policy
 
-from .. import config
 from ..io import record_trade_event
-from ..orders import cancel_hl_order, place_hl_sl_order, place_hl_tpsl_orders
+from ..orders import cancel_hl_order, infer_trigger_side, place_hl_sl_order, place_hl_tpsl_orders
 from .helpers import _safe_float, compute_trend_stop_target, ensure_position_targets
-from .reconcile import extract_open_order_map, match_existing_protection_order_with_meta
+from .reconcile import _extract_order_trigger_px, extract_open_order_map, match_existing_protection_order_with_meta
 
 
 def submit_position_protection(pos, tp, sl):
@@ -70,20 +68,12 @@ def cancel_orphan_orders(state):
     return summary
 
 
-def _extract_order_trigger_px(order):
-    return _safe_float((order or {}).get("trigger_px") or (order or {}).get("triggerPx"), default=None)
-
-
-def _infer_trigger_side(direction):
-    return "sell" if direction == "long" else "buy"
-
-
 def _normalize_trigger_px_for_order(pos, order, trigger_px):
     trigger_px = _safe_float(trigger_px, default=None)
     tick_size = _safe_float((order or {}).get("tick_size"), default=None)
     if trigger_px is None or tick_size is None or tick_size <= 0:
         return trigger_px
-    rounding = ROUND_CEILING if _infer_trigger_side(pos.get("direction")) == "buy" else ROUND_FLOOR
+    rounding = ROUND_CEILING if infer_trigger_side(pos.get("direction")) == "buy" else ROUND_FLOOR
     normalized = (
         Decimal(str(trigger_px)) / Decimal(str(tick_size))
     ).to_integral_value(rounding=rounding) * Decimal(str(tick_size))

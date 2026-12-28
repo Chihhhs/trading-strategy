@@ -12,7 +12,7 @@ import statistics
 try:
     from backtest.route30_phase2a_capture import DEFAULT_COINS, RESEARCH_ID, SCHEMA_VERSION, documented_aggressor_sign
 except ModuleNotFoundError:
-    from route30_phase2a_capture import DEFAULT_COINS, RESEARCH_ID, SCHEMA_VERSION, documented_aggressor_sign
+    from route30_phase2a_capture import DEFAULT_COINS, RESEARCH_ID, SCHEMA_VERSION
 
 
 def _read(path):

@@ -7,12 +7,6 @@ from .exit_replay import effective_stop, resolve_hourly_stop_fill, timestamp_iso
 from .live_like import classify_stop_kind
 
 
-def _append_equity(equity_curve, state, peak_balance):
-    current_balance = float(state.get("balance") or 0.0)
-    equity_curve.append(current_balance)
-    return max(peak_balance, current_balance)
-
-
 def _build_position(coin, signal, current_price, current_bar, state, config, strategy, window):
     raw_signal = signal_value(signal, "raw", {}) or {}
     entry_price = float(raw_signal.get("entry_price") or current_price)

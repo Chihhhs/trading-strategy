@@ -162,7 +162,7 @@ def _rolling_volatility(values, index, window=VOLATILITY_LOOKBACK):
     return _sample_std(returns)
 
 
-def _state_ratio(values, index, *, window, denominator_window):
+def _state_ratio(values, index, *, window):
     if index < window - 1:
         return None
     current = _median(values[index - window + 1 : index + 1])
@@ -251,7 +251,7 @@ def compute_selector_decisions(
             trend = closes[coin][index] / closes[coin][index - trend_bars] - 1.0
             scores[coin] = momentum
             trends[coin] = trend
-            volume_ratios[coin] = _state_ratio(volumes[coin], index, window=VOLUME_LOOKBACK, denominator_window=VOLUME_LOOKBACK)
+            volume_ratios[coin] = _state_ratio(volumes[coin], index, window=VOLUME_LOOKBACK)
             volatility_ratios[coin] = _volatility_ratio(volatilities[coin], index)
             eligible[coin] = (
                 index >= warmup
@@ -532,9 +532,6 @@ def _fetch_completed_bars(universe):
 
 
 def _universe():
-    configured = tuple(str(value).upper() for value in config.STRATEGY.get("coin_universe") or ())
-    if configured == FIXED_LIVE_UNIVERSE:
-        return configured
     return FIXED_LIVE_UNIVERSE
 
 
