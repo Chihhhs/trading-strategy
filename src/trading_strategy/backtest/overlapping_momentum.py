@@ -64,6 +64,7 @@ class OverlappingMomentumBacktester:
         carry_bps_per_day=0.0,
         sz_decimals=None,
         min_notional=10.0,
+        event_sink=None,
     ):
         timestamps, closes = _aligned_closes(data)
         end_index = min(end_index or len(timestamps), len(timestamps))
@@ -107,6 +108,21 @@ class OverlappingMomentumBacktester:
             equity=initial_capital,
             one_way_cost_bps=cost_bps,
         )
+        if event_sink is not None:
+            event_sink(
+                {
+                    "kind": "open",
+                    "signal_index": start_index - 1,
+                    "index": start_index - 1,
+                    "timestamp": timestamps[start_index - 1],
+                    "weights": dict(initial_weights),
+                    "positions": dict(state.positions),
+                    "prices": dict(prices_at(start_index - 1)),
+                    "equity": state.equity,
+                    "turnover_notional": state.turnover_notional,
+                    "fees_paid": state.fees_paid,
+                }
+            )
         peak = state.equity
         max_drawdown = 0.0
         bar_returns = []
@@ -132,7 +148,11 @@ class OverlappingMomentumBacktester:
                 (index - start_index + 1) % self.candidate.rebalance_days == 0
                 and index < end_index - 1
             ):
+                previous_weights = dict(state.positions)
                 target_weights = target_at(index)
+                equity_before_rebalance = state.equity
+                previous_fees = state.fees_paid
+                previous_turnover = state.turnover_notional
                 if sz_decimals is not None:
                     plan = build_execution_plan(
                         target_weights,
@@ -158,6 +178,22 @@ class OverlappingMomentumBacktester:
                     target_weights=target_weights,
                     one_way_cost_bps=cost_bps,
                 )
+                if event_sink is not None:
+                    event_sink(
+                        {
+                            "kind": "rebalance",
+                            "signal_index": index,
+                            "index": index,
+                            "timestamp": timestamps[index],
+                            "previous_weights": previous_weights,
+                            "weights": dict(target_weights),
+                            "positions": dict(state.positions),
+                            "prices": dict(state.prices),
+                            "equity": equity_before_rebalance,
+                            "turnover_notional": state.turnover_notional - previous_turnover,
+                            "fees_paid": state.fees_paid - previous_fees,
+                        }
+                    )
             peak = max(peak, state.equity)
             max_drawdown = max(max_drawdown, (peak - state.equity) / peak * 100.0)
             bar_returns.append(state.equity / previous_equity - 1.0)

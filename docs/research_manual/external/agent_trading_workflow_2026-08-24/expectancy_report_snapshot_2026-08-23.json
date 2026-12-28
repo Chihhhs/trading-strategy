@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "expectancy_validation",
+  "execution_authorized": false,
+  "status": "HOLD",
+  "promotion_eligible": false,
+  "strategy_id": "llm-edge-alpha-agent-v1",
+  "hypothesis_id": "H-LLM-EDGE-ALPHA-AGENT-V1",
+  "unattributed_closed_trade_count": 4,
+  "strategy_fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+  "lifecycle_status": "INCOMPLETE",
+  "overall": {
+    "trade_count": 0,
+    "net_pnl_after_all_costs": 0,
+    "expectancy_per_trade": 0.0,
+    "expectancy_r": 0.0,
+    "median_pnl": null,
+    "win_rate": 0.0,
+    "profit_factor": null,
+    "max_drawdown_cash": 0.0,
+    "bootstrap_mean_pnl_ci_95": [
+      null,
+      null
+    ],
+    "closed_trades_by_symbol": {},
+    "closed_trades_by_month": {}
+  },
+  "out_of_sample": {
+    "start": "2026-08-23T00:00:00+00:00",
+    "trade_count": 0,
+    "net_pnl_after_all_costs": 0,
+    "expectancy_per_trade": 0.0,
+    "expectancy_r": 0.0,
+    "median_pnl": null,
+    "win_rate": 0.0,
+    "profit_factor": null,
+    "max_drawdown_cash": 0.0,
+    "bootstrap_mean_pnl_ci_95": [
+      null,
+      null
+    ],
+    "closed_trades_by_symbol": {},
+    "closed_trades_by_month": {}
+  },
+  "requirements": {
+    "min_closed_trades": 200,
+    "min_oos_closed_trades": 200,
+    "max_drawdown_fraction": -0.25,
+    "promotion_gates": {
+      "min_profit_factor": 1.2,
+      "min_distinct_symbols": 3,
+      "min_distinct_months": 3,
+      "max_symbol_trade_fraction": 0.5,
+      "max_month_trade_fraction": 0.5
+    }
+  },
+  "promotion_checks": {
+    "manifest_schema_v2": false,
+    "sample_size": false,
+    "positive_oos_expectancy_and_ci": false,
+    "profit_factor": false,
+    "drawdown": true,
+    "symbol_concentration": false,
+    "month_concentration": false
+  }
+}

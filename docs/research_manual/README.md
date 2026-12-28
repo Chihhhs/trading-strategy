@@ -59,6 +59,11 @@ For the current permission boundary, read [`../../.agents/current_decisions.md`]
 | [32_route30_phase2b_initial_coverage_audit](32_route30_phase2b_initial_coverage_audit_2026-07-30.md) | Initial seven-day point-in-time capture audit | E; collection in progress, formal study closed |
 | [33_route30_phase2b_capture_health](33_route30_phase2b_capture_health_2026-07-30.md) | Operational capture health monitoring | DEGRADED; collection continues, no research statistics |
 | [27_route30_microstructure_data_audit](27_route30_microstructure_data_audit_2026-07-30.md) | Phase 2 trades/OI/mark/index data readiness audit | E; formal timing study blocked by data contract |
+| [39_btc_two_layer_research](39_btc_two_layer_research_2026-07-31.md) | BTC two-layer regime and setup contract | Research-only protocol; results in the next row |
+| [40_btc_two_layer_results](40_btc_two_layer_results_2026-07-31.md) | BTC two-layer replay results | INCONCLUSIVE; no setup passes the evidence bar |
+| [40_momentum_failure_attribution](40_momentum_failure_attribution_replay_2026-08-23.md) | Original versus unseen momentum replay | Diagnostic; unseen holdout -29.50%, momentum stays rejected |
+| [41_agent_edge_alpha_comparison](41_agent_edge_alpha_comparison_2026-08-24.md) | Comparison with external agent-workflow signals | HOLD; external snapshots are context only |
+| [42_edge_alpha_momentum_carry_hybrid](42_edge_alpha_momentum_carry_hybrid_2026-08-25.md) | Momentum plus funding-carry hybrid screen | Research-only; thin holdout +4.93%. The 20-coin fixture is not in Git and must be re-collected |
 
 ## Status rules
 

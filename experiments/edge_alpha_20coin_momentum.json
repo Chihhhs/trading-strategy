@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "edge-alpha-20coin-momentum-4h",
+  "dataset": {
+    "id": "hyperliquid-edge-alpha-20coin-4h",
+    "path": "data/clean_room/edge_alpha_20coin_4h.json",
+    "derivatives_path": ""
+  },
+  "coins": ["AAVE","ADA","BNB","BTC","CRV","DOGE","ENA","ETH","ETHFI","KPEPE","KBONK","LINK","NEAR","ONDO","SOL","SUI","TAO","UNI","XRP","ZRO"],
+  "strategy": {
+    "name": "cross_sectional_momentum",
+    "required_capabilities": ["cross_sectional", "funding_aware", "market_neutral", "overlapping_portfolio"],
+    "parameters": {
+      "timeframe": "4h",
+      "lookback_bars": 84,
+      "rebalance_bars": 6,
+      "top_n": 3,
+      "overlap_cohorts": 7,
+      "cohort_spacing_bars": 6,
+      "rebalance_hour_utc": 0
+    }
+  },
+  "portfolio": {
+    "initial_capital": 1000.0,
+    "leverage": 1.0,
+    "risk_pct": 0.02,
+    "max_positions": 20
+  },
+  "costs": {
+    "fee_bps": 4.5,
+    "slippage_bps": 2.0
+  },
+  "evaluation": {
+    "baseline": null,
+    "windows": [720],
+    "universes": [["AAVE","ADA","BNB","BTC","CRV","DOGE","ENA","ETH","ETHFI","KPEPE","KBONK","LINK","NEAR","ONDO","SOL","SUI","TAO","UNI","XRP","ZRO"]],
+    "min_trades": 100,
+    "min_eligible_comparisons": 1,
+    "require_majority": true,
+    "require_complete_data": true
+  },
+  "target_environment": "research"
+}
