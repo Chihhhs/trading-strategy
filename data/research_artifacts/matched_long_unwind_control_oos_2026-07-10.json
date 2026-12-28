@@ -1,0 +1,87 @@
+{
+  "by_coin": {},
+  "counts": {
+    "control_candidates": 18,
+    "long_unwind_candidates": 1,
+    "matched_pairs": 0
+  },
+  "decision": "HOLD",
+  "leave_one_coin_out": {},
+  "overall": {
+    "15m": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "1h": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "30m": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "4h": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "mae_bps": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "mfe_bps": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    },
+    "recovery_4h": {
+      "ci95": [
+        null,
+        null
+      ],
+      "count": 0,
+      "mean_difference": null,
+      "probability_event_outperforms": null
+    }
+  },
+  "pairs": [],
+  "parameters": {
+    "bootstrap_runs": 20000,
+    "deduplication": "Coin+Date then earliest per Coin with 24h cooldown",
+    "matching": {
+      "pretrend_bps": 100.0,
+      "return_abs_bps": 50.0,
+      "return_relative": 0.25,
+      "volume_percentile_points": 0.5
+    }
+  },
+  "research_id": "matched_long_unwind_control_v1"
+}

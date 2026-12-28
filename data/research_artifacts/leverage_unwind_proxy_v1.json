@@ -1,0 +1,668 @@
+{
+  "by_direction": {
+    "long_unwind": {
+      "15m": {
+        "count": 12,
+        "mean_bps": 37.48440748835365,
+        "median_bps": 28.241267053970006,
+        "p10_bps": -6.582864904201902,
+        "p90_bps": 104.04222247786633,
+        "positive_rate": 0.75
+      },
+      "1h": {
+        "count": 12,
+        "mean_bps": 70.85046061704293,
+        "median_bps": 50.8773892067671,
+        "p10_bps": 3.6817737577428136,
+        "p90_bps": 191.8504846164997,
+        "positive_rate": 0.9166666666666666
+      },
+      "30m": {
+        "count": 12,
+        "mean_bps": 35.50647225730517,
+        "median_bps": 15.49907709423426,
+        "p10_bps": -20.274927089711568,
+        "p90_bps": 99.51975068580677,
+        "positive_rate": 0.6666666666666666
+      },
+      "5m": {
+        "count": 0,
+        "mean_bps": null,
+        "median_bps": null,
+        "p10_bps": null,
+        "p90_bps": null,
+        "positive_rate": null
+      }
+    },
+    "short_unwind": {
+      "15m": {
+        "count": 3,
+        "mean_bps": -14.98343802276351,
+        "median_bps": -17.57868735698276,
+        "p10_bps": -24.2709299758066,
+        "p90_bps": -4.657846336032723,
+        "positive_rate": 0.0
+      },
+      "1h": {
+        "count": 3,
+        "mean_bps": -41.32670856824487,
+        "median_bps": -53.56096744497441,
+        "p10_bps": -61.592065399807,
+        "p90_bps": -16.16764818599092,
+        "positive_rate": 0.0
+      },
+      "30m": {
+        "count": 3,
+        "mean_bps": -35.30221985333556,
+        "median_bps": -27.666602669187412,
+        "p10_bps": -58.54801224510276,
+        "p90_bps": -15.110674335227614,
+        "positive_rate": 0.0
+      },
+      "5m": {
+        "count": 0,
+        "mean_bps": null,
+        "median_bps": null,
+        "p10_bps": null,
+        "p90_bps": null,
+        "positive_rate": null
+      }
+    }
+  },
+  "coverage": {
+    "coins": [
+      "BNB",
+      "BTC",
+      "ETH"
+    ],
+    "events": 15,
+    "input_price_bars": 34560,
+    "years": [
+      2026
+    ]
+  },
+  "decision": "HOLD",
+  "events": [
+    {
+      "coin": "BTC",
+      "direction": "long_unwind",
+      "event_return_bps": -36.10504839028583,
+      "index": 4419,
+      "oi_change_pct": -6.478534533716351,
+      "oi_threshold_pct": -4.928139050297737,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 19.338435975628787,
+          "reversion_return_bps": 19.338435975628787
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 18.083906657679893,
+          "reversion_return_bps": 18.083906657679893
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 9.885424104314477,
+          "reversion_return_bps": 9.885424104314477
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1779888600000,
+      "volume": 76788550.4297067,
+      "volume_threshold": 60977413.82571199,
+      "year": 2026
+    },
+    {
+      "coin": "ETH",
+      "direction": "long_unwind",
+      "event_return_bps": -74.3459937978741,
+      "index": 3235,
+      "oi_change_pct": -11.264731320425735,
+      "oi_threshold_pct": -3.9674360847570913,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": -6.675834813143489,
+          "reversion_return_bps": -6.675834813143489
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 39.56544765923109,
+          "reversion_return_bps": 39.56544765923109
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 7.076384901931743,
+          "reversion_return_bps": 7.076384901931743
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1778823000000,
+      "volume": 37626475.529704,
+      "volume_threshold": 36453628.82089073,
+      "year": 2026
+    },
+    {
+      "coin": "ETH",
+      "direction": "long_unwind",
+      "event_return_bps": -101.13594397255565,
+      "index": 3267,
+      "oi_change_pct": -11.264731320425735,
+      "oi_threshold_pct": -3.9674360847570913,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": -49.71367440689711,
+          "reversion_return_bps": -49.71367440689711
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": -48.90459109828438,
+          "reversion_return_bps": -48.90459109828438
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": -17.30539298974265,
+          "reversion_return_bps": -17.30539298974265
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Continued Decline",
+      "timestamp": 1778851800000,
+      "volume": 39994429.159429,
+      "volume_threshold": 36837864.89945003,
+      "year": 2026
+    },
+    {
+      "coin": "ETH",
+      "direction": "long_unwind",
+      "event_return_bps": -58.83697018165046,
+      "index": 3574,
+      "oi_change_pct": -4.704832255281033,
+      "oi_threshold_pct": -3.9674360847570913,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": -5.746135723727619,
+          "reversion_return_bps": -5.746135723727619
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 83.03166120783523,
+          "reversion_return_bps": 83.03166120783523
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": -33.710662912525,
+          "reversion_return_bps": -33.710662912525
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1779128100000,
+      "volume": 41366596.013436,
+      "volume_threshold": 36324882.74998404,
+      "year": 2026
+    },
+    {
+      "coin": "ETH",
+      "direction": "short_unwind",
+      "event_return_bps": 30.12003574902611,
+      "index": 4619,
+      "oi_change_pct": -6.607992294462628,
+      "oi_threshold_pct": -4.809585783957099,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 1.4276360807952138,
+          "reversion_return_bps": -1.4276360807952138
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 53.56096744497441,
+          "reversion_return_bps": -53.56096744497441
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 27.666602669187412,
+          "reversion_return_bps": -27.666602669187412
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1780068600000,
+      "volume": 50053930.792126,
+      "volume_threshold": 34018502.39680444,
+      "year": 2026
+    },
+    {
+      "coin": "ETH",
+      "direction": "long_unwind",
+      "event_return_bps": -342.3182454620233,
+      "index": 7204,
+      "oi_change_pct": -7.6302362163664705,
+      "oi_threshold_pct": -5.783694475426663,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 175.73058544355203,
+          "reversion_return_bps": 175.73058544355203
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 196.46978513148784,
+          "reversion_return_bps": 196.46978513148784
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 167.08383447648023,
+          "reversion_return_bps": 167.08383447648023
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1782395100000,
+      "volume": 83029098.023699,
+      "volume_threshold": 38451080.437080845,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "short_unwind",
+      "event_return_bps": 104.2587294216335,
+      "index": 3025,
+      "oi_change_pct": -4.751523431974469,
+      "oi_threshold_pct": -3.1176593565725925,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 25.94399063051256,
+          "reversion_return_bps": -25.94399063051256
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 63.59983988851514,
+          "reversion_return_bps": -63.59983988851514
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 66.2683646390816,
+          "reversion_return_bps": -66.2683646390816
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1778634000000,
+      "volume": 7614431.45545,
+      "volume_threshold": 3878545.9900319004,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -52.06330424493366,
+      "index": 3071,
+      "oi_change_pct": -4.751523431974469,
+      "oi_threshold_pct": -3.1176593565725925,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 2.6762615599618123,
+          "reversion_return_bps": 2.6762615599618123
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 2.0815367688609143,
+          "reversion_return_bps": 2.0815367688609143
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 21.11273008415404,
+          "reversion_return_bps": 21.11273008415404
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1778675400000,
+      "volume": 9065101.61037,
+      "volume_threshold": 3924244.8565832013,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -75.06837911761322,
+      "index": 3076,
+      "oi_change_pct": -4.751523431974469,
+      "oi_threshold_pct": -3.1176593565725925,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 37.14409813231123,
+          "reversion_return_bps": 37.14409813231123
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 66.35014303473463,
+          "reversion_return_bps": 66.35014303473463
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 80.27917983435051,
+          "reversion_return_bps": 80.27917983435051
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1778679900000,
+      "volume": 4473228.90897,
+      "volume_threshold": 3965057.1361589017,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "short_unwind",
+      "event_return_bps": 26.285401726025004,
+      "index": 3338,
+      "oi_change_pct": -4.503821599757696,
+      "oi_threshold_pct": -3.5770038346231243,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 17.57868735698276,
+          "reversion_return_bps": -17.57868735698276
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 6.819318371245053,
+          "reversion_return_bps": -6.819318371245053
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 11.971692251737664,
+          "reversion_return_bps": -11.971692251737664
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1778915700000,
+      "volume": 4175753.22557,
+      "volume_threshold": 4090580.8167092027,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -58.031429942418946,
+      "index": 5003,
+      "oi_change_pct": -8.813472069567796,
+      "oi_threshold_pct": -4.4180113324658965,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 1.8099274520744224,
+          "reversion_return_bps": 1.8099274520744224
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 58.973469480096966,
+          "reversion_return_bps": 58.973469480096966
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 101.65759189152412,
+          "reversion_return_bps": 101.65759189152412
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1780414200000,
+      "volume": 9198466.03447,
+      "volume_threshold": 8514528.8749071,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -83.20205558019711,
+      "index": 5032,
+      "oi_change_pct": -8.813472069567796,
+      "oi_threshold_pct": -4.4180113324658965,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 39.48241027776689,
+          "reversion_return_bps": 39.48241027776689
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 35.47247798393105,
+          "reversion_return_bps": 35.47247798393105
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": -13.263622202687175,
+          "reversion_return_bps": -13.263622202687175
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1780440300000,
+      "volume": 10275221.70655,
+      "volume_threshold": 8532521.351674901,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -77.14162720619866,
+      "index": 5254,
+      "oi_change_pct": -7.570682304835197,
+      "oi_threshold_pct": -4.5285917829793725,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 107.58845679976537,
+          "reversion_return_bps": 107.58845679976537
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 150.27677998160627,
+          "reversion_return_bps": 150.27677998160627
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 75.48544952886704,
+          "reversion_return_bps": 75.48544952886704
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1780640100000,
+      "volume": 16613653.72307,
+      "volume_threshold": 9001635.086853404,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -104.88120950324031,
+      "index": 5293,
+      "oi_change_pct": -7.570682304835197,
+      "oi_threshold_pct": -4.5285917829793725,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 56.05224558217658,
+          "reversion_return_bps": 56.05224558217658
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 42.78130893343723,
+          "reversion_return_bps": 42.78130893343723
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": -20.604875323041448,
+          "reversion_return_bps": -20.604875323041448
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Partial Recovery",
+      "timestamp": 1780675200000,
+      "volume": 29140037.78119,
+      "volume_threshold": 9001635.086853404,
+      "year": 2026
+    },
+    {
+      "coin": "BNB",
+      "direction": "long_unwind",
+      "event_return_bps": -21.200028504241295,
+      "index": 5305,
+      "oi_change_pct": -7.570682304835197,
+      "oi_threshold_pct": -4.5285917829793725,
+      "outcomes": {
+        "15m": {
+          "available": true,
+          "raw_return_bps": 72.12611358077493,
+          "reversion_return_bps": 72.12611358077493
+        },
+        "1h": {
+          "available": true,
+          "raw_return_bps": 206.02360166389832,
+          "reversion_return_bps": 206.02360166389832
+        },
+        "30m": {
+          "available": true,
+          "raw_return_bps": 48.381625694036146,
+          "reversion_return_bps": 48.381625694036146
+        },
+        "5m": {
+          "available": false,
+          "raw_return_bps": null,
+          "reversion_return_bps": null
+        }
+      },
+      "recovery_classification": "Full Recovery",
+      "timestamp": 1780686000000,
+      "volume": 9850584.97918,
+      "volume_threshold": 9200021.1236014,
+      "year": 2026
+    }
+  ],
+  "matched_high_volume_baseline": {
+    "15m": {
+      "count": 190,
+      "mean_bps": 12.770220017892724,
+      "median_bps": 9.46226855287724,
+      "p10_bps": -44.39091062244693,
+      "p90_bps": 69.30274670061974,
+      "positive_rate": 0.6
+    },
+    "1h": {
+      "count": 190,
+      "mean_bps": 21.161080372618727,
+      "median_bps": 16.439464195527886,
+      "p10_bps": -77.77958956386152,
+      "p90_bps": 128.29220863435603,
+      "positive_rate": 0.5842105263157895
+    },
+    "30m": {
+      "count": 190,
+      "mean_bps": 15.733594069099098,
+      "median_bps": 11.511836749579786,
+      "p10_bps": -64.00534401477675,
+      "p90_bps": 103.73453380903375,
+      "positive_rate": 0.5894736842105263
+    },
+    "5m": {
+      "count": 0,
+      "mean_bps": null,
+      "median_bps": null,
+      "p10_bps": null,
+      "p90_bps": null,
+      "positive_rate": null
+    }
+  },
+  "parameters": {
+    "cooldown": "1h",
+    "horizons": [
+      "5m",
+      "15m",
+      "30m",
+      "1h"
+    ],
+    "oi_frequency": "daily",
+    "oi_lookback_days": 30,
+    "oi_threshold": "prior 30 daily OI changes 10th percentile",
+    "price_frequency": "15m",
+    "volume_threshold": "prior 30 days of 15m bars 99th percentile"
+  },
+  "proxy_warning": "OI + volume + price cannot identify forced liquidations; no liquidation feed was used.",
+  "recovery_classification": {
+    "Continued Decline": 1,
+    "Full Recovery": 7,
+    "Partial Recovery": 7,
+    "unavailable": 0
+  },
+  "research_id": "leverage_unwind_proxy_v1"
+}

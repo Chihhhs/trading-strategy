@@ -43,6 +43,10 @@ For the current permission boundary, read [`../../.agents/current_decisions.md`]
 | [17_non_crypto_hyperliquid_news_strategy](17_non_crypto_hyperliquid_news_strategy_2026-07-24.md) | HIP-3 stock/oil news research line | Separate `new_alpha_research`; paper/research only |
 | [18_entry_quality_routes](18_entry_quality_routes_2026-07-24.md) | Entry-continuation routes 38-40 | Forward research-only; no exchange orders |
 | [22_route30_capital_formation](22_route30_capital_formation_2026-07-29.md) | Pre-leader capital-formation event study | Measurement-only; cross-venue proxy; no filter promotion |
+| [23_liquidation_mean_reversion_event_study](23_liquidation_mean_reversion_event_study.md) | Liquidation-shock reversion protocol | HOLD; not run, no liquidation history |
+| [24_leverage_unwind_proxy_event_study](24_leverage_unwind_proxy_event_study.md) | OI/volume/price leverage-unwind proxy study | HOLD; 15 events, one overlapping period |
+| [25_leverage_unwind_proxy_review](25_leverage_unwind_proxy_review_2026-07-28.md) | Review of the leverage-unwind proxy result | HOLD; long side only, small and BNB-heavy sample |
+| [26_matched_long_unwind_control](26_matched_long_unwind_control_study.md) | Matched-control test and first OOS collection | HOLD; OOS found 0 matched pairs. `price_15m.json` is not kept; re-collect it with `backtest/collect_leverage_unwind_oos.py` |
 | [23_route30_preleader_prediction](23_route30_preleader_prediction_2026-07-29.md) | Single-factor future leader prediction | HOLD; no factor qualified for replay |
 | [24_route30_design_audit](24_route30_design_audit_2026-07-30.md) | Candidate, target, and proxy observability audit | Design diagnosis; current aggregate inputs cannot identify capital formation |
 | [25_route30_timing_study](25_route30_timing_study_2026-07-30.md) | Point-in-time microstructure timing design | HOLD; acquire complete tape before event study |
